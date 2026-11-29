@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { hideFocusRing } from "@/lib/focus";
 
 // Safari doesn't support closedby="any" yet, so it needs our own code for a
@@ -285,7 +286,13 @@ export default function Popup({
           keepLabel="Keep editing"
           actionLabel="Discard"
           onKeep={() => setAsking(false)}
-          onAction={onClose}
+          onAction={() => {
+            // Close the question first, while Cancel is still there for it to
+            // put focus back on. Then the popup puts focus back on the button
+            // that opened it. Closed together, focus would be lost.
+            flushSync(() => setAsking(false));
+            onClose();
+          }}
           slowAction
         />
       )}

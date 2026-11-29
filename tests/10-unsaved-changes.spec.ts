@@ -72,6 +72,8 @@ test("with something typed, the new task popup asks before throwing it away", as
   await discard(popup);
   await expect(popup).toBeHidden();
   await expect(card(page, "Buy milk")).toHaveCount(0);
+  // Focus goes back to the button that opened the popup.
+  await expect(page.getByRole("button", { name: "Add a task" })).toBeFocused();
 
   // The next new task starts empty again.
   await page.getByRole("button", { name: "Add a task" }).click();
@@ -171,6 +173,7 @@ test("with changes, task details ask before throwing them away", async ({ page }
   await discard(popup);
   await expect(popup).toBeHidden();
   await expect(card(page, "Amazon pickup")).toBeVisible();
+  await expect(card(page, "Amazon pickup").getByRole("button")).toBeFocused();
   await expect(card(page, "Post office")).toHaveCount(0);
 
   // Opened again, it shows the saved task, not the thrown-away changes.

@@ -143,6 +143,77 @@ export function Modal({
 }
 
 /**
+ * A question that pops up over a popup, such as "Delete this task?": a box
+ * near the top, with a safe button (focused first) and a red one. Escape or a
+ * tap outside closes only the question, like the safe button.
+ *
+ * With `slowAction`, the red button ignores taps for a moment after the
+ * question opens, so a quick second tap that opened it can't land on it
+ * (docs/adrs/0038).
+ */
+export function Question({
+  title,
+  text,
+  keepLabel,
+  actionLabel,
+  onKeep,
+  onAction,
+  slowAction,
+}: {
+  title: string;
+  text: ReactNode;
+  keepLabel: string;
+  actionLabel: string;
+  onKeep: () => void;
+  onAction: () => void;
+  slowAction?: boolean;
+}) {
+  const id = useId();
+  const [ready, setReady] = useState(!slowAction);
+  useEffect(() => {
+    if (ready) return;
+    const timer = setTimeout(() => setReady(true), 500);
+    return () => clearTimeout(timer);
+  }, [ready]);
+
+  return (
+    <Modal
+      role="alertdialog"
+      aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-text`}
+      onClose={onKeep}
+      className="mx-auto mt-[15vh] w-[calc(100%-2rem)] max-w-sm rounded-2xl p-4"
+    >
+      <h2 id={`${id}-title`} className="text-base font-medium">
+        {title}
+      </h2>
+      <p id={`${id}-text`} className="mt-1 text-sm text-stone-600">
+        {text}
+      </p>
+      <div className="mt-4 flex justify-end gap-2">
+        <button
+          type="button"
+          autoFocus
+          onClick={onKeep}
+          className="rounded-md px-3 py-1.5 text-sm text-stone-600 hover:bg-stone-100"
+        >
+          {keepLabel}
+        </button>
+        <button
+          type="button"
+          // Not `disabled`: the button would turn grey for a moment.
+          aria-disabled={!ready || undefined}
+          onClick={() => ready && onAction()}
+          className="rounded-md bg-red-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-red-800"
+        >
+          {actionLabel}
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
+/**
  * A form that pops up over the page: a sheet at the bottom on phones, a box in
  * the middle on wider screens. A tap outside it, the Escape key or Cancel
  * closes it. If the user has changed something (`changed`), it asks first:
@@ -169,79 +240,34 @@ export default function Popup({
   children: ReactNode;
 }) {
   const [asking, setAsking] = useState(false);
-  // Goes up each time the popup asks, so Keep editing gets focus every time.
-  const [askCount, setAskCount] = useState(0);
-  const keepEditingRef = useRef<HTMLButtonElement>(null);
-  const questionId = useId();
-
-  function ask() {
-    setAsking(true);
-    setAskCount((n) => n + 1);
-  }
-
-  useEffect(() => {
-    const button = keepEditingRef.current;
-    if (!askCount || !button) return;
-    button.focus();
-    hideFocusRing(button);
-  }, [askCount]);
 
   return (
-    <Modal
-      aria-label={label}
-      onClose={onClose}
-      keepOpen={() => {
-        if (!changed) return false;
-        ask();
-        return true;
-      }}
-      className="mx-auto mt-auto mb-0 max-h-[90vh] w-full max-w-xl rounded-t-2xl p-4 sm:my-auto sm:rounded-2xl"
-    >
-      <form onSubmit={onSubmit}>
-        {children}
-        {/* Always takes its space, so nothing moves when it shows. */}
-        <p
-          id={questionId}
-          className={`mt-4 text-right text-sm font-medium text-stone-700 ${asking ? "" : "invisible"}`}
-        >
-          Discard your changes?
-        </p>
-        {/* Right-aligned, so Discard comes in on the left and Save stays put.
-            Keep editing takes Cancel's place, so a second tap on Cancel
-            can't discard. */}
-        <div className="mt-1 flex items-center gap-2">
-          {actions}
-          <div className="ml-auto flex items-center gap-2">
-            {asking && (
-              <button
-                type="button"
-                onClick={onClose}
-                className="rounded-md px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50"
-              >
-                Discard
-              </button>
-            )}
-            {asking ? (
-              <button
-                key="keep-editing"
-                ref={keepEditingRef}
-                type="button"
-                aria-describedby={questionId}
-                onClick={() => setAsking(false)}
-                className="rounded-md px-3 py-1.5 text-sm text-stone-600 hover:bg-stone-100"
-              >
-                Keep editing
-              </button>
-            ) : (
-              <button
-                key="cancel"
-                type="button"
-                onClick={() => (changed ? ask() : onClose())}
-                className="rounded-md px-3 py-1.5 text-sm text-stone-600 hover:bg-stone-100"
-              >
-                Cancel
-              </button>
-            )}
+    <>
+      <Modal
+        aria-label={label}
+        onClose={onClose}
+        keepOpen={() => {
+          if (!changed) return false;
+          setAsking(true);
+          return true;
+        }}
+        className="mx-auto mt-auto mb-0 max-h-[90vh] w-full max-w-xl rounded-t-2xl p-4 sm:my-auto sm:rounded-2xl"
+      >
+        <form onSubmit={onSubmit}>
+          {children}
+          <div className="mt-5 flex items-center gap-2">
+            {actions}
+            <button
+              type="button"
+              onClick={(e) => {
+                if (!changed) return onClose();
+                focusOpener(e);
+                setAsking(true);
+              }}
+              className="ml-auto rounded-md px-3 py-1.5 text-sm text-stone-600 hover:bg-stone-100"
+            >
+              Cancel
+            </button>
             <button
               type="submit"
               disabled={saveDisabled}
@@ -250,8 +276,19 @@ export default function Popup({
               Save
             </button>
           </div>
-        </div>
-      </form>
-    </Modal>
+        </form>
+      </Modal>
+      {asking && (
+        <Question
+          title="Discard your changes?"
+          text="What you've typed here will be lost."
+          keepLabel="Keep editing"
+          actionLabel="Discard"
+          onKeep={() => setAsking(false)}
+          onAction={onClose}
+          slowAction
+        />
+      )}
+    </>
   );
 }

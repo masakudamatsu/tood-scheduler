@@ -11,20 +11,28 @@ async function tapAbove(page: Page, popup: Locator) {
   await page.mouse.click(10, top / 2);
 }
 
-/** The popup stays open and asks, with Keep editing focused. */
-async function expectAsked(popup: Locator) {
-  await expect(popup).toBeVisible();
-  await expect(popup.getByText("Discard your changes?")).toBeVisible();
-  await expect(popup.getByRole("button", { name: "Keep editing" })).toBeFocused();
-  await expect(popup.getByRole("button", { name: "Discard" })).toBeVisible();
+function question(page: Page) {
+  return page.getByRole("alertdialog", { name: "Discard your changes?" });
 }
 
-/** Keep editing hides the question, and the popup is still open. */
+/** The popup stays open, and the question shows over it with Keep editing focused. */
+async function expectAsked(popup: Locator) {
+  const q = question(popup.page());
+  await expect(popup).toBeVisible();
+  await expect(q).toBeVisible();
+  await expect(q.getByRole("button", { name: "Keep editing" })).toBeFocused();
+  await expect(q.getByRole("button", { name: "Discard" })).toBeVisible();
+}
+
+/** Keep editing closes the question, and the popup is still open. */
 async function keepEditing(popup: Locator) {
-  await popup.getByRole("button", { name: "Keep editing" }).click();
-  await expect(popup.getByText("Discard your changes?")).toBeHidden();
-  await expect(popup.getByRole("button", { name: "Discard" })).toHaveCount(0);
-  await expect(popup.getByRole("button", { name: "Cancel" })).toBeVisible();
+  await question(popup.page()).getByRole("button", { name: "Keep editing" }).click();
+  await expect(question(popup.page())).toBeHidden();
+  await expect(popup).toBeVisible();
+}
+
+async function discard(popup: Locator) {
+  await question(popup.page()).getByRole("button", { name: "Discard" }).click();
 }
 
 test("with nothing typed, the new task popup closes straight away", async ({ page }) => {
@@ -61,7 +69,7 @@ test("with something typed, the new task popup asks before throwing it away", as
 
   await popup.getByRole("button", { name: "Cancel" }).click();
   await expectAsked(popup);
-  await popup.getByRole("button", { name: "Discard" }).click();
+  await discard(popup);
   await expect(popup).toBeHidden();
   await expect(card(page, "Buy milk")).toHaveCount(0);
 
@@ -70,33 +78,53 @@ test("with something typed, the new task popup asks before throwing it away", as
   await expect(popup.getByLabel("Title")).toHaveValue("");
 });
 
-test("a second tap or key press at the same spot doesn't throw the changes away", async ({
+test("a second tap or key press doesn't throw the changes away", async ({
   page,
 }) => {
+  // A phone screen, where the question shows above the popup, in the area a
+  // tap outside lands on.
+  await page.setViewportSize({ width: 375, height: 667 });
   await page.goto("/");
   await page.getByRole("button", { name: "Add a task" }).click();
   const popup = newTaskPopup(page);
   await popup.getByLabel("Note").fill("A long note");
 
-  // Cancel twice at the same spot lands on Keep editing.
+  // Cancel twice at the same spot: the second tap is outside the question,
+  // which closes only the question.
   const cancel = (await popup.getByRole("button", { name: "Cancel" }).boundingBox())!;
   await page.mouse.click(cancel.x + cancel.width / 2, cancel.y + cancel.height / 2);
   await page.mouse.click(cancel.x + cancel.width / 2, cancel.y + cancel.height / 2);
   await expect(popup).toBeVisible();
   await expect(popup.getByLabel("Note")).toHaveValue("A long note");
+  // The second tap either closed the question or, if it came before the
+  // question showed, pressed Cancel again. Both are safe.
+  await page.waitForTimeout(100);
+  if (await question(page).isVisible()) await keepEditing(popup);
 
-  // Tapping outside again and again keeps asking.
-  await popup.getByLabel("Note").click();
-  await tapAbove(page, popup);
-  await tapAbove(page, popup);
-  await tapAbove(page, popup);
+  // Two quick taps outside, right where Discard will show: the first asks,
+  // and the second lands on Discard before it's ready.
+  await page.keyboard.press("Escape");
   await expectAsked(popup);
+  const spot = (await question(page).getByRole("button", { name: "Discard" }).boundingBox())!;
+  await keepEditing(popup);
+  await page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
+  await page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
+  // The tap focused Discard, but did nothing else.
+  await expect(question(page)).toBeVisible();
+  await expect(popup).toBeVisible();
+  await expect(popup.getByLabel("Note")).toHaveValue("A long note");
 
-  // So does pressing Escape again and again.
+  // Pressing Escape again and again never closes the popup: it asks, then
+  // closes only the question, then asks again. By the third press the
+  // browser tries to close the popup without asking, so this also checks
+  // that the popup opens again.
   await keepEditing(popup);
   await popup.getByLabel("Note").click();
   await page.keyboard.press("Escape");
+  await expectAsked(popup);
   await page.keyboard.press("Escape");
+  await expect(question(page)).toBeHidden();
+  await expect(popup).toBeVisible();
   await page.keyboard.press("Escape");
   await expectAsked(popup);
   await expect(popup.getByLabel("Note")).toHaveValue("A long note");
@@ -140,7 +168,7 @@ test("with changes, task details ask before throwing them away", async ({ page }
 
   await popup.getByRole("button", { name: "Cancel" }).click();
   await expectAsked(popup);
-  await popup.getByRole("button", { name: "Discard" }).click();
+  await discard(popup);
   await expect(popup).toBeHidden();
   await expect(card(page, "Amazon pickup")).toBeVisible();
   await expect(card(page, "Post office")).toHaveCount(0);
@@ -151,13 +179,14 @@ test("with changes, task details ask before throwing them away", async ({ page }
   await expect(popup.getByLabel("Hours")).toHaveValue("1");
 });
 
-test("Save still saves while the question shows", async ({ page }) => {
+test("after Keep editing, Save still saves", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Add a task" }).click();
   const popup = newTaskPopup(page);
   await popup.getByLabel("Title").fill("Buy milk");
   await page.keyboard.press("Escape");
   await expectAsked(popup);
+  await keepEditing(popup);
   await popup.getByRole("button", { name: "Save" }).click();
   await expect(popup).toBeHidden();
   await expect(card(page, "Buy milk")).toBeVisible();
@@ -181,6 +210,6 @@ test("a tap outside asks first in browsers without closedby, like Safari", async
 
   await tapAbove(page, popup);
   await expectAsked(popup);
-  await popup.getByRole("button", { name: "Discard" }).click();
+  await discard(popup);
   await expect(popup).toBeHidden();
 });

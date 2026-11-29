@@ -37,9 +37,14 @@ test("the + button opens a new task popup; Cancel or a tap outside closes it", a
   await expect(popup.getByLabel("Note")).toBeVisible();
   await expect(popup.getByRole("button")).toHaveText(["Cancel", "Save"]);
 
-  // Cancel closes it without adding anything.
+  // Cancel closes it without adding anything. With something typed, it asks
+  // first (more in 10-unsaved-changes.spec.ts).
   await popup.getByLabel("Title").fill("Never mind");
   await popup.getByRole("button", { name: "Cancel" }).click();
+  await page
+    .getByRole("alertdialog", { name: "Discard your changes?" })
+    .getByRole("button", { name: "Discard" })
+    .click();
   await expect(popup).toBeHidden();
   await expect(card(page, "Never mind")).toHaveCount(0);
 
@@ -50,6 +55,10 @@ test("the + button opens a new task popup; Cancel or a tap outside closes it", a
   // Tap above the popup: on a phone it's a sheet that fills the lower half.
   const popupTop = (await popup.boundingBox())!.y;
   await page.mouse.click(10, popupTop / 2);
+  await page
+    .getByRole("alertdialog", { name: "Discard your changes?" })
+    .getByRole("button", { name: "Discard" })
+    .click();
   await expect(popup).toBeHidden();
   await expect(card(page, "Never mind")).toHaveCount(0);
 });

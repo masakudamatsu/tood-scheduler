@@ -72,6 +72,55 @@ test("closing the new task popup puts focus back on the + button", async ({ page
   await expect(plus).toBeFocused();
 });
 
+/**
+ * Tap to open and close the new task popup, then use the keyboard, and check
+ * the focus ring on the + button each time. Looks at the outline the browser
+ * draws, so it works with the fallback too.
+ */
+async function checkFocusRing(page: Page) {
+  await page.goto("/");
+  const plus = page.getByRole("button", { name: "Add a task" });
+  const ringShown = () => plus.evaluate((el) => getComputedStyle(el).outlineStyle !== "none");
+
+  // Tap to open, tap to close: focus comes back, but no ring.
+  await plus.click();
+  await newTaskPopup(page).getByRole("button", { name: "Cancel" }).click();
+  await expect(newTaskPopup(page)).toBeHidden();
+  await expect(plus).toBeFocused();
+  expect(await ringShown()).toBe(false);
+
+  await plus.click();
+  await tapAbove(page, newTaskPopup(page));
+  await expect(newTaskPopup(page)).toBeHidden();
+  await expect(plus).toBeFocused();
+  expect(await ringShown()).toBe(false);
+
+  // Keyboard to open and close: the ring shows, so the user can see where
+  // they are.
+  await page.keyboard.press("Enter");
+  await expect(newTaskPopup(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(newTaskPopup(page)).toBeHidden();
+  await expect(plus).toBeFocused();
+  expect(await ringShown()).toBe(true);
+}
+
+test("the focus ring comes back with the focus only when the keyboard was used", async ({ page }) => {
+  await checkFocusRing(page);
+});
+
+test("the focus ring stays hidden after a tap in browsers without focusVisible", async ({ page }) => {
+  // Make the browser act like one that doesn't know focus({ focusVisible }),
+  // such as Safari before 18.4: drop the option without reading it.
+  await page.addInitScript(() => {
+    const focus = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function (options?: FocusOptions) {
+      focus.call(this, { preventScroll: options?.preventScroll });
+    };
+  });
+  await checkFocusRing(page);
+});
+
 test("Tab stays inside the task details popup, and closing it puts focus back on the card", async ({
   page,
 }) => {

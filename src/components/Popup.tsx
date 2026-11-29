@@ -7,6 +7,35 @@ import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 const needsTapOutsideFallback =
   typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype);
 
+// focus({ focusVisible: false }) isn't Baseline Widely available yet
+// (docs/adrs/0031). A browser that knows the option reads it, so this getter
+// tells us whether it's there.
+let focusVisibleWorks = false;
+if (typeof document !== "undefined") {
+  document.createElement("button").focus({
+    get focusVisible() {
+      focusVisibleWorks = true;
+      return false;
+    },
+  } as FocusOptions);
+}
+
+/**
+ * Hide the focus ring on an element that has focus, until focus leaves it.
+ * Without the focusVisible option, a data-tapped mark hides it with CSS
+ * (globals.css).
+ */
+function hideFocusRing(el: HTMLElement) {
+  if (focusVisibleWorks) {
+    el.blur();
+    // TypeScript doesn't know this option yet.
+    el.focus({ focusVisible: false } as FocusOptions);
+    return;
+  }
+  el.dataset.tapped = "";
+  el.addEventListener("blur", () => delete el.dataset.tapped, { once: true });
+}
+
 /**
  * Call this first in the click handler of a button that opens a popup.
  * When a popup closes, the browser puts focus back on whatever had focus when
@@ -50,16 +79,39 @@ export function Modal({
   // close() puts focus back on the opener; removing the dialog doesn't.
   useLayoutEffect(() => {
     const dialog = ref.current!;
+    const opener = document.activeElement;
+
+    // When the popup closes, Safari shows the focus ring on the opener even
+    // after a tap or a click, because the last thing focused was a text field.
+    // So after a close that wasn't by keyboard, hide the ring.
+    let closedByKeyboard = false;
+    const onKeyDown = () => (closedByKeyboard = true);
+    const onPointerDown = () => (closedByKeyboard = false);
+    const hideRingAfterTap = () => {
+      if (closedByKeyboard || !(opener instanceof HTMLElement)) return;
+      if (document.activeElement !== opener || !opener.matches(":focus-visible")) return;
+      hideFocusRing(opener);
+    };
+
     // The close event comes a moment after close(). By then React may have
     // opened the dialog again (in development it runs effects twice).
     const handleClose = () => {
-      if (!dialog.open) onCloseRef.current();
+      if (dialog.open) return;
+      hideRingAfterTap();
+      onCloseRef.current();
     };
+    dialog.addEventListener("keydown", onKeyDown);
+    dialog.addEventListener("pointerdown", onPointerDown);
     dialog.addEventListener("close", handleClose);
     dialog.showModal();
     return () => {
+      dialog.removeEventListener("keydown", onKeyDown);
+      dialog.removeEventListener("pointerdown", onPointerDown);
       dialog.removeEventListener("close", handleClose);
-      if (dialog.open) dialog.close();
+      if (dialog.open) {
+        dialog.close();
+        hideRingAfterTap();
+      }
     };
   }, []);
 

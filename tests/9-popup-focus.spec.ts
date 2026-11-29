@@ -72,28 +72,32 @@ test("closing the new task popup puts focus back on the + button", async ({ page
   await expect(plus).toBeFocused();
 });
 
+/** Whether the browser draws a focus ring. Looks at the outline, so it works with the fallback too. */
+function ringShown(el: Locator) {
+  return el.evaluate((e) => getComputedStyle(e).outlineStyle !== "none");
+}
+
 /**
- * Tap to open and close the new task popup, then use the keyboard, and check
- * the focus ring on the + button each time. Looks at the outline the browser
- * draws, so it works with the fallback too.
+ * Open and close popups with taps, then with the keyboard, and check the
+ * focus ring each time: on the button that opened a popup, and on the button
+ * a popup focuses when it opens.
  */
 async function checkFocusRing(page: Page) {
   await page.goto("/");
   const plus = page.getByRole("button", { name: "Add a task" });
-  const ringShown = () => plus.evaluate((el) => getComputedStyle(el).outlineStyle !== "none");
 
   // Tap to open, tap to close: focus comes back, but no ring.
   await plus.click();
   await newTaskPopup(page).getByRole("button", { name: "Cancel" }).click();
   await expect(newTaskPopup(page)).toBeHidden();
   await expect(plus).toBeFocused();
-  expect(await ringShown()).toBe(false);
+  expect(await ringShown(plus)).toBe(false);
 
   await plus.click();
   await tapAbove(page, newTaskPopup(page));
   await expect(newTaskPopup(page)).toBeHidden();
   await expect(plus).toBeFocused();
-  expect(await ringShown()).toBe(false);
+  expect(await ringShown(plus)).toBe(false);
 
   // Keyboard to open and close: the ring shows, so the user can see where
   // they are.
@@ -102,10 +106,30 @@ async function checkFocusRing(page: Page) {
   await page.keyboard.press("Escape");
   await expect(newTaskPopup(page)).toBeHidden();
   await expect(plus).toBeFocused();
-  expect(await ringShown()).toBe(true);
+  expect(await ringShown(plus)).toBe(true);
+
+  // The delete question focuses its Cancel button when it opens. After a tap
+  // on Delete: no ring there either.
+  await addTask(page, "Amazon pickup");
+  await card(page, "Amazon pickup").getByRole("button").click();
+  const deleteButton = details(page).getByRole("button", { name: "Delete" });
+  const cancel = page
+    .getByRole("alertdialog", { name: "Delete this task?" })
+    .getByRole("button", { name: "Cancel" });
+  await deleteButton.click();
+  await expect(cancel).toBeFocused();
+  expect(await ringShown(cancel)).toBe(false);
+
+  // With the keyboard: the ring shows on Delete, then on Cancel.
+  await page.keyboard.press("Escape");
+  await expect(deleteButton).toBeFocused();
+  expect(await ringShown(deleteButton)).toBe(true);
+  await page.keyboard.press("Enter");
+  await expect(cancel).toBeFocused();
+  expect(await ringShown(cancel)).toBe(true);
 }
 
-test("the focus ring comes back with the focus only when the keyboard was used", async ({ page }) => {
+test("popups show the focus ring only when the keyboard was used", async ({ page }) => {
   await checkFocusRing(page);
 });
 

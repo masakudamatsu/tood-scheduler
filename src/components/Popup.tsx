@@ -53,36 +53,28 @@ export function Modal({
     const dialog = ref.current!;
     const opener = document.activeElement;
 
-    // When the popup closes, Safari shows the focus ring on the opener even
-    // after a tap or a click, because the last thing focused was a text field.
-    // So after a close that wasn't by keyboard, hide the ring.
-    let closedByKeyboard = false;
-    const onKeyDown = () => (closedByKeyboard = true);
-    const onPointerDown = () => (closedByKeyboard = false);
-    const hideRingAfterTap = () => {
-      if (closedByKeyboard || !(opener instanceof HTMLElement)) return;
-      if (document.activeElement !== opener || !opener.matches(":focus-visible")) return;
-      hideFocusRing(opener);
+    // When the popup opens or closes, Safari shows the focus ring even after a
+    // tap or a click, because the last thing focused was a text field
+    // (docs/adrs/0034).
+    const hideRingOn = (el: Element | null) => {
+      if (el instanceof HTMLElement && el === document.activeElement) hideFocusRing(el);
     };
 
     // The close event comes a moment after close(). By then React may have
     // opened the dialog again (in development it runs effects twice).
     const handleClose = () => {
       if (dialog.open) return;
-      hideRingAfterTap();
+      hideRingOn(opener);
       onCloseRef.current();
     };
-    dialog.addEventListener("keydown", onKeyDown);
-    dialog.addEventListener("pointerdown", onPointerDown);
     dialog.addEventListener("close", handleClose);
     dialog.showModal();
+    hideRingOn(document.activeElement);
     return () => {
-      dialog.removeEventListener("keydown", onKeyDown);
-      dialog.removeEventListener("pointerdown", onPointerDown);
       dialog.removeEventListener("close", handleClose);
       if (dialog.open) {
         dialog.close();
-        hideRingAfterTap();
+        hideRingOn(opener);
       }
     };
   }, []);

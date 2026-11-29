@@ -13,13 +13,26 @@ if (typeof document !== "undefined") {
   } as FocusOptions);
 }
 
+// Whether the last key or pointer press on the page was a key.
+let lastPressWasKey = false;
+if (typeof document !== "undefined") {
+  const options = { capture: true, passive: true };
+  document.addEventListener("keydown", () => (lastPressWasKey = true), options);
+  document.addEventListener("pointerdown", () => (lastPressWasKey = false), options);
+}
+
 /**
- * Hide the focus ring on an element that has focus, until focus leaves it.
- * Call it when code has moved focus because of a tap or a click, not a key
- * press. Without the focusVisible option, a data-tapped mark hides the ring
- * with CSS (globals.css).
+ * Call it right after code moves focus to an element. If the last press was a
+ * tap or a click, it hides the focus ring there until focus leaves it. After
+ * a key press it does nothing, and a text field keeps its ring. Without the
+ * focusVisible option, a data-tapped mark hides the ring with CSS
+ * (globals.css).
  */
 export function hideFocusRing(el: HTMLElement) {
+  if (lastPressWasKey || !el.matches(":focus-visible")) return;
+  if (el.matches("textarea, select, [contenteditable], input:not([type=checkbox], [type=radio])")) {
+    return;
+  }
   if (focusVisibleWorks) {
     el.blur();
     // TypeScript doesn't know this option yet.

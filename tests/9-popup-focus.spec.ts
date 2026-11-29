@@ -99,6 +99,10 @@ async function checkFocusRing(page: Page) {
   await expect(plus).toBeFocused();
   expect(await ringShown(plus)).toBe(false);
 
+  // Then a key press, without moving focus: the ring comes back.
+  await page.keyboard.press("ArrowDown");
+  expect(await ringShown(plus)).toBe(true);
+
   // Keyboard to open and close: the ring shows, so the user can see where
   // they are.
   await page.keyboard.press("Enter");

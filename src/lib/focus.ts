@@ -17,16 +17,26 @@ if (typeof document !== "undefined") {
 let lastPressWasKey = false;
 if (typeof document !== "undefined") {
   const options = { capture: true, passive: true };
-  document.addEventListener("keydown", () => (lastPressWasKey = true), options);
+  document.addEventListener(
+    "keydown",
+    () => {
+      lastPressWasKey = true;
+      // A key press can bring the ring back without moving focus, so the
+      // fallback's mark has to go too.
+      const el = document.activeElement;
+      if (el instanceof HTMLElement) delete el.dataset.tapped;
+    },
+    options
+  );
   document.addEventListener("pointerdown", () => (lastPressWasKey = false), options);
 }
 
 /**
  * Call it right after code moves focus to an element. If the last press was a
- * tap or a click, it hides the focus ring there until focus leaves it. After
- * a key press it does nothing, and a text field keeps its ring. Without the
- * focusVisible option, a data-tapped mark hides the ring with CSS
- * (globals.css).
+ * tap or a click, it hides the focus ring there until focus leaves it or a
+ * key is pressed. After a key press it does nothing, and a text field keeps
+ * its ring. Without the focusVisible option, a data-tapped mark hides the
+ * ring with CSS (globals.css).
  */
 export function hideFocusRing(el: HTMLElement) {
   if (lastPressWasKey || !el.matches(":focus-visible")) return;

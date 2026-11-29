@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import type { Task, TaskPatch } from "@/lib/types";
-import Popup, { focusOpener, Question } from "./Popup";
+import Popup from "./Popup";
+import { focusOpener } from "./Modal";
+import { Question } from "./Question";
 import TaskFields, { fieldsChanged, parseTaskFields, type TaskFieldValues } from "./TaskFields";
 
 export default function TaskSheet({

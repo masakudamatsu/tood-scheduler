@@ -33,8 +33,12 @@ The main parts of the app, where each one lives, and the decision records (in [a
   - adrs: [0006](adrs/0006-drag-overlay.md)
 - **Daily limit input**: [src/components/MaxHoursInput.tsx](../src/components/MaxHoursInput.tsx). Where the user sets the maximum hours per day.
   - adrs: [0008](adrs/0008-one-limit-for-all-days.md)
-- **Popups**: [Popup.tsx](../src/components/Popup.tsx) (`Modal`, the native dialog under every popup, `Popup`, the shared popup form, and `Question`, a question such as "Delete this task?" over a popup), [AddTaskPopup.tsx](../src/components/AddTaskPopup.tsx) (the new task popup), [TaskSheet.tsx](../src/components/TaskSheet.tsx) (edit or delete a task) and [TaskFields.tsx](../src/components/TaskFields.tsx) (the fields both popups share).
+- **Dialog**: [Modal.tsx](../src/components/Modal.tsx). `Modal`, the native dialog under every popup and question, and `focusOpener`, which every button that opens one calls first.
   - adrs: [0031](adrs/0031-baseline-widely-available.md), [0033](adrs/0033-popups-use-native-dialog.md), [0034](adrs/0034-hide-focus-ring-after-a-tap.md), [0038](adrs/0038-ask-before-discarding-changes.md)
+- **Popups**: [Popup.tsx](../src/components/Popup.tsx) (the shared popup form, which asks before throwing away changes), [AddTaskPopup.tsx](../src/components/AddTaskPopup.tsx) (the new task popup), [TaskSheet.tsx](../src/components/TaskSheet.tsx) (edit or delete a task) and [TaskFields.tsx](../src/components/TaskFields.tsx) (the fields both popups share).
+  - adrs: [0033](adrs/0033-popups-use-native-dialog.md), [0038](adrs/0038-ask-before-discarding-changes.md)
+- **Question**: [Question.tsx](../src/components/Question.tsx). A question over a popup, with a safe button and a red one, such as "Delete this task?" or "Discard your changes?". Use it for any new question like these.
+  - adrs: [0033](adrs/0033-popups-use-native-dialog.md), [0038](adrs/0038-ask-before-discarding-changes.md)
 - **Focus ring after a tap**: [src/lib/focus.ts](../src/lib/focus.ts). Call it whenever code moves focus, or opens a popup that does, so the ring meant for keyboard users doesn't show after a tap.
   - adrs: [0031](adrs/0031-baseline-widely-available.md), [0034](adrs/0034-hide-focus-ring-after-a-tap.md)
 - **Links in notes**: [src/lib/linkify.tsx](../src/lib/linkify.tsx). Turns URLs in a note into links.

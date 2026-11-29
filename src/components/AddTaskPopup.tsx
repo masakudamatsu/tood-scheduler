@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import type { NewTaskInput } from "@/lib/types";
-import Popup, { focusOpener } from "./Popup";
+import Popup from "./Popup";
+import { focusOpener } from "./Modal";
 import TaskFields, { fieldsChanged, parseTaskFields, type TaskFieldValues } from "./TaskFields";
 
 /** The round + button at the bottom right, and the new task popup it opens. */

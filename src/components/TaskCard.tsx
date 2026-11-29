@@ -5,7 +5,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { Task } from "@/lib/types";
 import { formatHours } from "./DaySection";
-import { focusOpener } from "./Popup";
+import { focusOpener } from "./Modal";
 
 /** A task card you can drag up/down within its day, or onto another day. */
 export default function TaskCard({

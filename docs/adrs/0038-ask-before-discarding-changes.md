@@ -11,11 +11,11 @@ The `modern-web-guidance` skill says to check for changes in the dialog's `cance
 
 ## Decision
 
-If the user has changed a field, the popup stays open and asks "Discard your changes?" in a box near the top, like "Delete this task?". Both use `Question` in [Popup.tsx](../../src/components/Popup.tsx). Keep editing gets focus. Escape or a tap outside closes only the question. With no changes, the popup closes straight away, as before.
+If the user has changed a field, the popup stays open and asks "Discard your changes?" in a box near the top, like "Delete this task?". Both use `Question` in [Question.tsx](../../src/components/Question.tsx). Keep editing gets focus. Escape or a tap outside closes only the question. With no changes, the popup closes straight away, as before.
 
 On a phone, a tap outside the popup lands above it, where the question box shows. So Discard ignores taps for half a second after the question opens. A quick second tap can't discard, and a real choice takes longer than that. "Delete this task?" doesn't need the wait: only the Delete button at the bottom opens it, so a second tap there lands outside the box.
 
-`Modal` takes a `keepOpen` check. It runs on `cancel`, and again on `close`. That's because the browser sometimes closes the dialog anyway: when Escape is pressed again and again with no tap or typing in between, it skips the `cancel` event or ignores `preventDefault()`. Then `Modal` opens the dialog again at once.
+`Modal` in [Modal.tsx](../../src/components/Modal.tsx) takes a `keepOpen` check. It runs on `cancel`, and again on `close`. That's because the browser sometimes closes the dialog anyway: when Escape is pressed again and again with no tap or typing in between, it skips the `cancel` event or ignores `preventDefault()`. Then `Modal` opens the dialog again at once.
 
 We decided against:
 

@@ -101,7 +101,9 @@ The workflow runs only in the original repo, not in copies of it. To get the dat
 | `src/components/TaskCard.tsx` | One task card: checkbox and drag handle |
 | `src/components/TaskSheet.tsx` | Task details pop-up, with Save, Cancel and Delete |
 | `src/components/AddTaskPopup.tsx` | The **+** button and the new task pop-up it opens |
-| `src/components/Popup.tsx` | The pop-up frame shared by the two pop-ups above and the delete question |
+| `src/components/Popup.tsx` | The pop-up frame shared by the two pop-ups above |
+| `src/components/Modal.tsx` | The dialog under every pop-up and question |
+| `src/components/Question.tsx` | The questions "Delete this task?" and "Discard your changes?" |
 | `src/components/TaskFields.tsx` | Title, date, hours and note: shared by the two pop-ups above |
 | `src/lib/linkify.tsx` | Turns URLs in notes into links |
 | `src/lib/store/` | Saving data: `supabase.ts` (real) and `local.ts` (browser only) |

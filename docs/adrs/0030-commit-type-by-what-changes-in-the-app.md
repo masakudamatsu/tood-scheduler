@@ -1,6 +1,6 @@
 # 0030: Commit type says what changes in the app
 
-- **Status:** accepted
+- **Status:** superseded by [0035](0035-refactor-commit-type.md)
 - **Date:** 2026-11-25
 
 ## Context

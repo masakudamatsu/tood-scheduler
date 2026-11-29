@@ -8,6 +8,10 @@ Every pull request says how risky it is, on the `Risk tier:` line of its descrip
 - When you're unsure between two tiers, pick the higher one.
 - Write one line on why you chose the tier.
 
+## Review comments
+
+Whatever the tier, deal with every review comment, from CodeRabbit or a person, before the pull request merges: fix it, or reply with the reason you're not changing it. "CI passes" alone isn't enough, because review comments don't make CI fail.
+
 ## High: Masa merges
 
 Changes that could lose or leak users' data, lock people out, weaken the app's main feature, or change the rules agents follow:
@@ -24,6 +28,6 @@ Changes that could lose or leak users' data, lock people out, weaken the app's m
 - A new feature in the app's screens.
 - A new or updated dependency (a package in `package.json`).
 
-## Low: an agent may merge once CI passes
+## Low: an agent may merge once CI passes and every review comment is dealt with
 
 - Docs, tests only, text, styling, and small bug fixes outside the high list.

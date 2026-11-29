@@ -22,6 +22,11 @@ export function parseTaskFields(v: TaskFieldValues) {
   };
 }
 
+/** Whether the user has changed any field since the popup opened. */
+export function fieldsChanged(before: TaskFieldValues, after: TaskFieldValues) {
+  return (Object.keys(before) as (keyof TaskFieldValues)[]).some((k) => before[k] !== after[k]);
+}
+
 /** Title, date, hours and note: shared by the new task popup and the task editor. */
 export default function TaskFields({
   values,

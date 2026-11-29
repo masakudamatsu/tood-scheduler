@@ -4,6 +4,7 @@ Plan what to do each day without overloading yourself.
 
 - Days are listed top to bottom, like Google Calendar's Schedule view.
 - To add a task, press the round **+** button at the bottom right. Fill in the pop-up and press **Save**. Press **Cancel** or tap outside the pop-up to stop.
+- If you've typed or changed something, **Cancel**, **Escape** or a tap outside doesn't close the pop-up straight away. It asks "Discard your changes?" first. Press **Keep editing** to go back, or **Discard** to close it and lose the changes.
 - With a keyboard, **Escape** closes a pop-up, and **Tab** moves only through the pop-up while it's open. When a pop-up closes, you're back on the button or task that opened it.
 - Tick a task's checkbox when it's done.
 - Add a note when you create a task, or tap a task later to see or change its note. Any `https://…` you paste becomes a clickable link.

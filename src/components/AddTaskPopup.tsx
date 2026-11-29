@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import type { NewTaskInput } from "@/lib/types";
-import Popup, { CancelAndSave, focusOpener } from "./Popup";
-import TaskFields, { parseTaskFields, type TaskFieldValues } from "./TaskFields";
+import Popup, { focusOpener } from "./Popup";
+import TaskFields, { fieldsChanged, parseTaskFields, type TaskFieldValues } from "./TaskFields";
 
 /** The round + button at the bottom right, and the new task popup it opens. */
 export default function AddTaskPopup({
@@ -48,12 +48,13 @@ function NewTaskForm({
   onAdd: (task: NewTaskInput) => Promise<void>;
   onClose: () => void;
 }) {
-  const [values, setValues] = useState<TaskFieldValues>({
+  const [initial] = useState<TaskFieldValues>({
     title: "",
     date: defaultDate,
     hours: "",
     note: "",
   });
+  const [values, setValues] = useState(initial);
   const [saving, setSaving] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
@@ -66,11 +67,14 @@ function NewTaskForm({
   }
 
   return (
-    <Popup label="New task" onClose={onClose} onSubmit={onSubmit}>
+    <Popup
+      label="New task"
+      changed={fieldsChanged(initial, values)}
+      onClose={onClose}
+      onSubmit={onSubmit}
+      saveDisabled={!values.title.trim() || saving}
+    >
       <TaskFields values={values} onChange={setValues} />
-      <div className="mt-5 flex items-center gap-2">
-        <CancelAndSave onCancel={onClose} saveDisabled={!values.title.trim() || saving} />
-      </div>
     </Popup>
   );
 }

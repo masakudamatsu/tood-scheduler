@@ -2,8 +2,8 @@
 
 import { useId, useState } from "react";
 import type { Task, TaskPatch } from "@/lib/types";
-import Popup, { CancelAndSave, focusOpener, Modal } from "./Popup";
-import TaskFields, { parseTaskFields, type TaskFieldValues } from "./TaskFields";
+import Popup, { focusOpener, Modal } from "./Popup";
+import TaskFields, { fieldsChanged, parseTaskFields, type TaskFieldValues } from "./TaskFields";
 
 export default function TaskSheet({
   task,
@@ -16,12 +16,13 @@ export default function TaskSheet({
   onSave: (patch: TaskPatch) => void;
   onDelete: () => void;
 }) {
-  const [values, setValues] = useState<TaskFieldValues>({
+  const [initial] = useState<TaskFieldValues>({
     title: task.title,
     date: task.due_date ?? "",
     hours: task.hours == null ? "" : String(task.hours),
     note: task.note,
   });
+  const [values, setValues] = useState(initial);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const questionId = useId();
 
@@ -70,9 +71,12 @@ export default function TaskSheet({
 
   return (
     <>
-      <Popup label="Task details" onClose={onClose} onSubmit={onSubmit}>
-        <TaskFields values={values} onChange={setValues} />
-        <div className="mt-5 flex items-center gap-2">
+      <Popup
+        label="Task details"
+        changed={fieldsChanged(initial, values)}
+        onClose={onClose}
+        onSubmit={onSubmit}
+        actions={
           <button
             type="button"
             onClick={(e) => {
@@ -83,8 +87,9 @@ export default function TaskSheet({
           >
             Delete
           </button>
-          <CancelAndSave onCancel={onClose} />
-        </div>
+        }
+      >
+        <TaskFields values={values} onChange={setValues} />
       </Popup>
       {deleteQuestion}
     </>

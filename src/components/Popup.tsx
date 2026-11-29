@@ -1,40 +1,12 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { hideFocusRing } from "@/lib/focus";
 
 // Safari doesn't support closedby="any" yet, so it needs our own code for a
 // tap outside (docs/adrs/0031).
 const needsTapOutsideFallback =
   typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype);
-
-// focus({ focusVisible: false }) isn't Baseline Widely available yet
-// (docs/adrs/0031). A browser that knows the option reads it, so this getter
-// tells us whether it's there.
-let focusVisibleWorks = false;
-if (typeof document !== "undefined") {
-  document.createElement("button").focus({
-    get focusVisible() {
-      focusVisibleWorks = true;
-      return false;
-    },
-  } as FocusOptions);
-}
-
-/**
- * Hide the focus ring on an element that has focus, until focus leaves it.
- * Without the focusVisible option, a data-tapped mark hides it with CSS
- * (globals.css).
- */
-function hideFocusRing(el: HTMLElement) {
-  if (focusVisibleWorks) {
-    el.blur();
-    // TypeScript doesn't know this option yet.
-    el.focus({ focusVisible: false } as FocusOptions);
-    return;
-  }
-  el.dataset.tapped = "";
-  el.addEventListener("blur", () => delete el.dataset.tapped, { once: true });
-}
 
 /**
  * Call this first in the click handler of a button that opens a popup.

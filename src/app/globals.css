@@ -18,7 +18,7 @@ dialog::backdrop {
 }
 
 /* Hide the focus ring after a tap closes a popup, in browsers without
-   focus({ focusVisible: false }). See hideFocusRing in Popup.tsx. */
+   focus({ focusVisible: false }). See src/lib/focus.ts. */
 [data-tapped]:focus-visible {
   outline: none;
 }

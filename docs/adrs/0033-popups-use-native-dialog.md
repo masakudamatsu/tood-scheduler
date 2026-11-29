@@ -29,8 +29,8 @@ We decided against:
 
 - No focus trap, Escape handler or `aria-modal` of our own. Don't add them: they would fight the browser's.
 - The browser puts focus back on whatever had focus when the popup opened. Safari doesn't focus a button when you click it, so every button that opens a popup focuses itself first, with `focusOpener` in [Popup.tsx](../../src/components/Popup.tsx). A new button that opens a popup needs it too.
-- Safari also shows the focus ring on that button when the popup closes, even after a tap or a click. So after a close that wasn't by keyboard, `Modal` focuses the button again with `focusVisible: false`. After Escape or Enter, the ring stays, so a keyboard user can see where they are. `focusVisible` isn't Baseline Widely available yet, so browsers without it get a fallback: a `data-tapped` mark on the button hides the ring with CSS until focus leaves it ([0031](0031-baseline-widely-available.md)).
+- Safari also shows the focus ring on that button when the popup closes, even after a tap or a click. So after a close that wasn't by keyboard, `Modal` hides the ring ([0034](0034-hide-focus-ring-after-a-tap.md)). After Escape or Enter, the ring stays, so a keyboard user can see where they are.
 - A popup closes when its parent removes it from the page. `Modal` calls `close()` just before that happens, because removing an open dialog doesn't put focus back.
 - Safari doesn't support `closedby="any"` (tap outside to close) yet, so `Modal` has a small fallback for it ([0031](0031-baseline-widely-available.md)). In Safari, the page behind can also still scroll. And with the delete question open, Tab can stop on the task details box behind it (but on nothing inside that box).
 
-**Revisit if:** `closedby` or the `focusVisible` option becomes Baseline Widely available. Then remove its fallback.
+**Revisit if:** `closedby` becomes Baseline Widely available. Then remove the fallback.

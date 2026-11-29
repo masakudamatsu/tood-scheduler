@@ -16,32 +16,11 @@ Masa has said yes to committing, pushing and opening a pull request for this iss
 6. Do the task by following AGENTS.md: tests first, then code. `npm run verify` must pass. Update the README and write records in `docs/adrs/` when the rules say so.
 7. Commit by following `.agents/skills/commit/SKILL.md`. Put `Fixes #<N>` in the footer.
 8. Push: `git push -u origin HEAD`.
-9. Open the pull request with `gh pr create --base main --title "<commit-style title>" --body-file -`, passing the body with a heredoc. Write the body in plain English with these sections:
-
-   ```markdown
-   ## Issue
-
-   <What was asked, in one or two sentences.>
-
-   Fixes #<N>
-
-   ## What changed
-
-   - <Short list of changes, in terms of what the user sees where possible.>
-
-   ## How to check
-
-   1. <What to try in the app to see it working.>
-
-   ## Tests
-
-   `npm run verify` passes. <Name any new or changed tests.>
-
-   ## Database
-
-   <"No database change." Or, if `supabase/schema.sql` changed: "Run `supabase/schema.sql` again in Supabase's SQL Editor before merging.">
-
-   🤖 Generated with [Claude Code](https://claude.com/claude-code)
-   ```
+9. Open the pull request with `gh pr create --base main --title "<commit-style title>" --body-file -`, passing the body with a heredoc. `gh` doesn't fill in the template for you, so read [.github/pull_request_template.md](../../../.github/pull_request_template.md) and write the body from it, in plain English ([0036](../../../docs/adrs/0036-pull-request-template.md)):
+   - Fill in every part. Don't leave out a part or leave a hint in place of an answer. Drop the `<!-- -->` hints.
+   - Put `Fixes #<N>` under Intent.
+   - Write the `Door:` and `Risk tier:` lines exactly like that, each followed by one word: `two-way` or `one-way`, and `low`, `medium` or `high`. Choose the tier from [docs/risk-tiers.md](../../../docs/risk-tiers.md), add one line on why, and pick the higher tier when unsure.
+   - Under Testing, say what you ran and what it showed. Claim only what you checked.
+   - End the body with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 
 10. Show Masa the pull request link. Stop there.

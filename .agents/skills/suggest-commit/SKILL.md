@@ -21,7 +21,7 @@ As the baseline, follow [Conventional Commits 1.0.0](https://www.conventionalcom
 
 ### Type
 
-Pick the type by what changes for people using the app, not by whether the change corrects a mistake ([0030](../../../docs/adrs/0030-commit-type-by-what-changes-in-the-app.md)).
+Pick the type by what changes for people using the app, not by whether the change corrects a mistake ([0035](../../../docs/adrs/0035-refactor-commit-type.md)).
 
 - `feat`: something new that people using the app can see or do.
 - `fix`: a bug that people using the app run into.
@@ -29,7 +29,8 @@ Pick the type by what changes for people using the app, not by whether the chang
   - `ci`: GitHub workflows (`.github/workflows/`) and the scripts they run.
   - `test`: only tests change.
   - `docs`: only docs change: the README, `docs/`, `AGENTS.md` or a skill.
-  - `chore`: other maintenance, such as dependency updates, `npm audit fix` and settings, even if it patches a security vulnerability.
+  - `refactor`: the app's own code (`src/`) changes, but not what the app does, such as moving, renaming or splitting code.
+  - `chore`: other maintenance, such as dependency updates, `npm audit fix`, settings and tooling, even if it patches a security vulnerability.
 
 Before you write `feat` or `fix`, name the screen or behavior in the app that changes. If you can't name one, use another type.
 

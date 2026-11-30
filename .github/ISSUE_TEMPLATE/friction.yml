@@ -1,0 +1,42 @@
+name: Friction
+description: Something slowed an agent (or you) down while making a pull request
+labels: [friction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in after a pull request when something got in the way: a missing rule, a confusing doc, a slow or flaky check, a tool that didn't work. One problem per issue. The daily friction sweep fixes these, highest priority first.
+  - type: input
+    id: pull-request
+    attributes:
+      label: Pull request
+      description: The pull request where this happened, for example "#91".
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What slowed you down
+      description: What you were trying to do, what got in the way, and how much time or how many tries it cost.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What would have helped
+      description: A rule, a doc, a script or a fix that would have saved the time. A guess is fine.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Also add the matching label (P0, P1, P2 or P3).
+      options:
+        - "P0: urgent - the app is broken or data is at risk"
+        - "P1: high - next up"
+        - "P2: normal"
+        - "P3: low - nice to have"
+      default: 2
+    validations:
+      required: true

@@ -1,0 +1,42 @@
+name: Cleanup
+description: Code or docs to remove later, once a check passes
+labels: [cleanup]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for something that can't go yet but should go later: an old helper, a feature flag, a workaround. The weekly dead-code removal removes it once "Ready when" holds.
+  - type: textarea
+    id: what
+    attributes:
+      label: What to remove
+      description: The files, functions, flags or docs to remove.
+    validations:
+      required: true
+  - type: textarea
+    id: ready-when
+    attributes:
+      label: Ready when
+      description: A check anyone can run to see whether it's time, for example "no file imports `oldHelper`" or "the `darkMode` flag has been on for everyone for 30 days".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Why it should go, and why it can't go yet.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Also add the matching label (P0, P1, P2 or P3).
+      options:
+        - "P0: urgent - the app is broken or data is at risk"
+        - "P1: high - next up"
+        - "P2: normal"
+        - "P3: low - nice to have"
+      default: 3
+    validations:
+      required: true

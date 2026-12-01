@@ -15,7 +15,13 @@ Masa has said yes to committing, pushing and opening a pull request for this iss
 
 ## Which issue
 
-If no issue is named, pick one: `gh issue list --state open --json number,title,labels,author`. Take the open issue by `masakudamatsu` with the highest priority (`P0` first). Skip issues labelled `needs-decision` or `friction-skipped`, and issues with no priority label. Among issues with the same priority, take the oldest. If none is left, stop and tell Masa.
+If no issue is named, pick one. Ask GitHub for the oldest open issue by `masakudamatsu` with label `P0`, leaving out `needs-decision` and `friction-skipped`:
+
+```
+gh issue list --state open --limit 1 --search "author:masakudamatsu label:P0 -label:needs-decision -label:friction-skipped sort:created-asc"
+```
+
+If it returns nothing, run it again with `P1`, then `P2`, then `P3`. GitHub does the filtering and sorting, so no issue is missed (a plain `gh issue list` shows only the newest 30). Keep every filter inside `--search`: `gh` ignored `--label` when `--search` was given. Issues with no priority label are never picked. If none of the four returns an issue, stop and tell Masa.
 
 ## Steps
 

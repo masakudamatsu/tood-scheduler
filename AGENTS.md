@@ -4,7 +4,7 @@ To Do Scheduler is a web app that helps the user plan what to do each day **with
 
 ## Rules for every task
 
-Decisions are recorded in `docs/adrs/`, one file per decision. Before a task, list `docs/adrs/` and read the records that matter for the task. Also read [docs/primitives.md](docs/primitives.md): it lists the app's building blocks, and says how to use and update the list. **When a task involves a decision, write a record** by copying `docs/adrs/0000-template.md`.
+Decisions are recorded in `docs/adrs/`, one file per decision. Before a task, list `docs/adrs/` and read the records that matter for the task. Also read [docs/primitives.md](docs/primitives.md): it lists the app's building blocks, and says how to use and update the list. **When a task involves a decision, write a record** by copying `docs/adrs/0000-template.md`. **If it changes the decision in an existing record, even by only adding an exception, mark that record as superseded** by the new one, as the template says.
 
 - **Tests first.** For a new feature or a bug fix, write a Playwright test that fails (or update the existing tests so they fail with the current codebase), then write the code to make it pass.
 - **A task is done only when `npm run verify` passes.** CI runs the same command ([.github/workflows/ci.yml](.github/workflows/ci.yml)).

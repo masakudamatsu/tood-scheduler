@@ -80,7 +80,12 @@ export default function DaySection({
       {tasks.length === 0 ? (
         <p className="py-1 text-xs text-stone-400">Nothing planned</p>
       ) : (
-        <SortableContext items={tasks.map((t) => t.id)} strategy={verticalListSortingStrategy}>
+        // The id tells Scheduler's collisionDetection which day each card is in.
+        <SortableContext
+          id={dayKey}
+          items={tasks.map((t) => t.id)}
+          strategy={verticalListSortingStrategy}
+        >
           <ul className="mt-2 space-y-2">
             {tasks.map((t) => (
               <TaskCard key={t.id} task={t} onToggle={() => onToggle(t)} onOpen={() => onOpen(t)} />

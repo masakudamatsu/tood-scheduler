@@ -112,6 +112,8 @@ jobs:
           if [ -n "$number" ]; then
             gh pr edit "$number" --body-file "$body"
           else
+            # CodeRabbit skips pull requests with this title (ignore_title_keywords in
+            # .coderabbit.yaml). If you change the title, change that setting too. Why: docs/adrs/0040.
             gh pr create --base main --head "$BRANCH" --title "chore(skills): update ${SKILLS// /, }" --body-file "$body"
           fi
 

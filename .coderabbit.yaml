@@ -1,4 +1,4 @@
-# How CodeRabbit reviews pull requests in this repo. Why we use it: docs/adrs/0026-coderabbit-reviews-pull-requests.md
+# How CodeRabbit reviews pull requests in this repo. Why we use it: docs/adrs/0040-coderabbit-skips-skill-updates.md
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 language: en-US
 tone_instructions: "Plain English: everyday words, short sentences. Say what's wrong, why it matters, and what to change. Explain setting names and labels in words. Write for someone who doesn't know CodeRabbit."
@@ -10,9 +10,12 @@ reviews:
   related_prs: false
   suggested_labels: false
   suggested_reviewers: false
-  # Reviews pull requests into main once they're ready, not drafts. Why: record 0026.
+  # Reviews pull requests into main once they're ready, not drafts.
+  # Skips the weekly skill update, which the Update skills workflow opens with this title. Why: record 0040.
   auto_review:
     enabled: true
+    ignore_title_keywords:
+      - "chore(skills): update modern-web-guidance"
   # Skips the modern-web-guidance skill: Google wrote it, and we copy it in unchanged. Why: record 0027.
   path_filters:
     - "!.agents/skills/modern-web-guidance/**"

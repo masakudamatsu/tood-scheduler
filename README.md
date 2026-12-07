@@ -111,7 +111,7 @@ The workflow runs only in the original repo, not in copies of it. To get the dat
 | `tests/` | Playwright tests, one per feature |
 | `.githooks/pre-commit` | Checks lint and types before each commit |
 | `.github/workflows/ci.yml` | Runs `npm run verify` on GitHub |
-| `.coderabbit.yaml` | How CodeRabbit, an AI reviewer, reviews each pull request |
+| `.coderabbit.yaml` | How CodeRabbit, an AI reviewer, reviews pull requests |
 | `.github/workflows/backup.yml` | Backs up the database to Cloudflare R2 |
 | `.github/workflows/update-skills.yml` | Updates the skills it names (now only `modern-web-guidance`) once a week |
 | `scripts/backup-dump.sh` | Dumps the database for the backup |

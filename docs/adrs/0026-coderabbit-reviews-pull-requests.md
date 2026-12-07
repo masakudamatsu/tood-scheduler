@@ -1,6 +1,6 @@
 # 0026: CodeRabbit reviews every pull request into `main`
 
-- **Status:** accepted
+- **Status:** superseded by [0040](0040-coderabbit-skips-skill-updates.md)
 - **Date:** 2026-11-22
 
 ## Context

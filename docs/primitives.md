@@ -50,10 +50,10 @@ The main parts of the app, where each one lives, and the decision records (in [a
   - adrs: [0007](adrs/0007-tests-check-class-names.md), [0032](adrs/0032-test-in-chrome-and-iphone-webkit.md)
 - **Pre-commit hook**: [.githooks/pre-commit](../.githooks/pre-commit). Runs lint and the type check before each commit.
   - adrs: [0013](adrs/0013-pre-commit-hook.md)
-- **CodeRabbit review**: [.coderabbit.yaml](../.coderabbit.yaml). An AI reviewer that comments on every pull request into `main` and checks it against the rules for agents.
-  - adrs: [0026](adrs/0026-coderabbit-reviews-pull-requests.md), [0027](adrs/0027-modern-web-guidance-skill.md)
+- **CodeRabbit review**: [.coderabbit.yaml](../.coderabbit.yaml). An AI reviewer that comments on pull requests into `main`, except the weekly skill update, and checks them against the rules for agents.
+  - adrs: [0027](adrs/0027-modern-web-guidance-skill.md), [0040](adrs/0040-coderabbit-skips-skill-updates.md)
 - **Skill updates**: [.github/workflows/update-skills.yml](../.github/workflows/update-skills.yml) and [scripts/update-skills.sh](../scripts/update-skills.sh). Once a week, updates the skills from other people that the workflow names, and opens a pull request.
-  - adrs: [0027](adrs/0027-modern-web-guidance-skill.md), [0028](adrs/0028-weekly-skill-updates.md), [0029](adrs/0029-schedules-avoid-minute-zero.md)
+  - adrs: [0027](adrs/0027-modern-web-guidance-skill.md), [0028](adrs/0028-weekly-skill-updates.md), [0029](adrs/0029-schedules-avoid-minute-zero.md), [0040](adrs/0040-coderabbit-skips-skill-updates.md)
 
 ## Backups
 

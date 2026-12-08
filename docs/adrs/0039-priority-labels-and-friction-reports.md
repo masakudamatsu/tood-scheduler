@@ -11,14 +11,19 @@ Scheduled agents will pick issues to work on without Masa naming one ([#41](http
 
 - Every open issue gets one priority label: `P0` (urgent: the app is broken or data is at risk), `P1` (high: next up), `P2` (normal) or `P3` (low: nice to have). Issues that wait for Masa also get `needs-decision`.
 - When no issue is named, an agent takes the highest-priority issue and skips `needs-decision` ones. This rule is in the `work-on-issue` skill, not in `AGENTS.md`, because it matters only when picking an issue ([0018](0018-rules-for-some-tasks-in-skills.md)).
-- After each pull request, the agent opens a `friction` issue for anything that slowed it down, using the Friction form. A daily sweep fixes them. One it leaves for Masa gets `friction-skipped`, so it isn't picked again.
+- After a pull request is merged, the `report-friction` skill reviews the sessions that made it (found by branch in Claude Code's session files on Masa's Mac) and the pull request's reviews and checks. It waits for the merge so the review rounds count too. It's a skill of its own, not a step of `work-on-issue`, because it runs at a different time: Masa runs it after merging, and later the skill that merges (#62) can end with it.
+- **Only friction that happens again gets fixed.** One pull request can hit several problems that never come back, and fixing each one would fill the repo with rules nobody needs. So the first report of a friction gets the `friction` label and no priority, and no agent picks it. When the same cause shows up again, the skill comments on the earlier issue, reopens it if it was closed, and adds `friction-repeated` and a priority. The daily sweep works only on those. One it leaves for Masa gets `friction-skipped`.
+- The exception: friction that put data at risk or broke a "Never do" rule gets `P0` the first time.
+- A friction issue that doesn't repeat within 90 days is closed as not planned, so the list stays short. A later repeat reopens it.
 - Code that should go later gets a `cleanup` issue, using the Cleanup form. Its "Ready when" field is a check anyone can run, so the weekly dead-code removal can tell when it's time.
 - The two new issue templates are issue forms (YAML), so their fields can be required. The older Bug, Chore and Feature templates stay as they are.
 
 ## Consequences
 
-- Agents can pick work on their own, and the setup gets better each time it slows an agent down.
+- Agents can pick work on their own, and the setup gets better where it keeps slowing agents down.
+- Spotting a repeat is a judgment call. If the agent misses that two reports share a cause, neither gets `friction-repeated`. Titles that name the cause, not the task, make matches easier.
+- Session files exist only on Masa's Mac, so a cloud agent sees only what's on GitHub.
 - Masa has to give each new issue a priority. An issue with no priority label is never picked.
 - `gh issue create` can't fill in a form, so agents write the body with the form's headings and add the labels themselves.
 
-**Revisit if:** friction issues pile up faster than the sweep fixes them, or most of them are closed as not worth fixing.
+**Revisit if:** the same friction gets opened as separate issues more than once, or `friction-repeated` issues pile up faster than the sweep fixes them.

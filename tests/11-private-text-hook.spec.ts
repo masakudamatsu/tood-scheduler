@@ -98,6 +98,16 @@ test("ignores a gh command that is only mentioned in text being written", () => 
   expect(runHook(writeDoc).status).toBe(0);
 });
 
+test("ignores the folder a command moves into with cd", () => {
+  // The folder isn't posted, so it doesn't count.
+  expect(runHook(`cd ${fakeHomePath} && gh pr comment 1 --body "Fixed"`).status).toBe(0);
+  expect(runHook(`cd "${fakeHomePath}"; gh pr comment 1 --body "Fixed"`).status).toBe(0);
+  // But the same path in the post still does.
+  expect(
+    runHook(`cd ${fakeHomePath} && gh pr comment 1 --body "Look in ${fakeHomePath}"`).status,
+  ).toBe(2);
+});
+
 test("still checks a heredoc piped into a gh post", () => {
   const post = `cat <<'EOF' | gh issue comment 1 --body-file -\nFound ${fakeEmail}\nEOF`;
   expect(runHook(post).status).toBe(2);

@@ -50,8 +50,11 @@ function unquote(text) {
   return text.replace(/^["']|["']$/g, "");
 }
 
+// `cd <folder>` where a command starts. The folder isn't posted.
+const CD = /(^|[\n;&|(])(\s*cd\s+)("[^"]+"|'[^']+'|[^\s;&|)]+)/g;
+
 function textToCheck(command) {
-  let text = command;
+  let text = command.replace(CD, "$1$2");
   const files = [];
   for (const pattern of FILE_ARGS) {
     for (const match of command.matchAll(pattern)) {

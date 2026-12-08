@@ -26,9 +26,9 @@ The main parts of the app, where each one lives, and the decision records (in [a
 - **Sign-in screen**: [src/components/Login.tsx](../src/components/Login.tsx). Asks for an email and sends a magic link.
   - adrs: [0003](adrs/0003-implicit-sign-in-flow.md), [0004](adrs/0004-open-sign-up.md), [0011](adrs/0011-built-in-email-service.md)
 - **Scheduler**: [src/components/Scheduler.tsx](../src/components/Scheduler.tsx). The main screen: loads and saves tasks, lists the days, and handles drag and drop.
-  - adrs: [0001](adrs/0001-reload-after-failed-save.md), [0006](adrs/0006-drag-overlay.md)
+  - adrs: [0001](adrs/0001-reload-after-failed-save.md), [0006](adrs/0006-drag-overlay.md), [0041](adrs/0041-drop-in-the-nearest-spot.md)
 - **DaySection**: [src/components/DaySection.tsx](../src/components/DaySection.tsx). One day's tasks, their total hours, and the red border when the day is overloaded.
-  - adrs: [0005](adrs/0005-done-tasks-count-toward-hours.md), [0008](adrs/0008-one-limit-for-all-days.md)
+  - adrs: [0005](adrs/0005-done-tasks-count-toward-hours.md), [0008](adrs/0008-one-limit-for-all-days.md), [0041](adrs/0041-drop-in-the-nearest-spot.md)
 - **TaskCard**: [src/components/TaskCard.tsx](../src/components/TaskCard.tsx). One task with its checkbox.
   - adrs: [0006](adrs/0006-drag-overlay.md)
 - **Daily limit input**: [src/components/MaxHoursInput.tsx](../src/components/MaxHoursInput.tsx). Where the user sets the maximum hours per day.

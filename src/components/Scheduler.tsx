@@ -6,6 +6,7 @@ import {
   DragOverlay,
   MouseSensor,
   TouchSensor,
+  closestCenter,
   pointerWithin,
   rectIntersection,
   useSensor,
@@ -36,13 +37,23 @@ function dayOf(task: Task) {
   return task.due_date ?? NO_DATE;
 }
 
-// Prefer the card under the pointer; otherwise the day under the pointer.
+const isDayId = (id: string | number) => String(id).startsWith("day:");
+
+// Prefer the card under the pointer. Over a day but not over a card (its date,
+// a gap between cards), aim at the nearest card in that day instead, so the
+// card drops into the nearest spot. Why: docs/adrs/0041-drop-in-the-nearest-spot.md
 const collisionDetection: CollisionDetection = (args) => {
   const hits = pointerWithin(args);
-  const cardHits = hits.filter((h) => !String(h.id).startsWith("day:"));
+  const cardHits = hits.filter((h) => !isDayId(h.id));
   if (cardHits.length) return cardHits;
-  if (hits.length) return hits;
-  return rectIntersection(args);
+  const found = hits.length ? hits : rectIntersection(args);
+  if (!found.length || !isDayId(found[0].id)) return found;
+  const dayKey = String(found[0].id).slice(4);
+  const cards = args.droppableContainers.filter(
+    (c) => c.data.current?.sortable?.containerId === dayKey
+  );
+  // An empty day has no card to aim at, so the day itself is the target.
+  return cards.length ? closestCenter({ ...args, droppableContainers: cards }) : found;
 };
 
 type Props = {
@@ -175,8 +186,8 @@ export default function Scheduler({ localMode, userEmail, onSignOut }: Props) {
     const targetList = byDate.get(targetDay) ?? [];
     let newOrder: Task[];
 
-    if (overId.startsWith("day:")) {
-      // Dropped on a day, not on a card: put it at the bottom.
+    if (isDayId(overId)) {
+      // Dropped on a day with no cards (see collisionDetection).
       if (targetDay === sourceDay) return;
       newOrder = [...targetList, task];
     } else if (targetDay === sourceDay) {

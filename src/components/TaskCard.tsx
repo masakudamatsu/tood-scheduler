@@ -44,6 +44,7 @@ export function TaskCardView({
   style,
   placeholder,
   lifted,
+  dropTarget,
 }: {
   task: Task;
   onToggle?: () => void;
@@ -53,6 +54,7 @@ export function TaskCardView({
   style?: CSSProperties;
   placeholder?: boolean; // the empty spot left behind while dragging
   lifted?: boolean; // the copy under the pointer
+  dropTarget?: string | null; // on the copy: where it would drop now (see Scheduler)
 }) {
   const Tag = lifted ? "div" : "li";
   return (
@@ -62,6 +64,8 @@ export function TaskCardView({
       {...dragProps}
       data-testid={lifted ? "drag-preview" : "task-card"}
       data-task-title={task.title}
+      data-task-id={task.id}
+      data-drop-target={dropTarget ?? undefined}
       className={[
         "flex cursor-grab touch-manipulation items-center gap-3 rounded-lg bg-white px-3 py-2.5 shadow-sm ring-1 ring-stone-200 select-none",
         placeholder ? "opacity-40" : "",

@@ -70,3 +70,5 @@ The main parts of the app, where each one lives, and the decision records (in [a
   - adrs: [0036](adrs/0036-pull-request-template.md), [0037](adrs/0037-risk-tiers.md)
 - **Issue forms and labels**: [.github/ISSUE_TEMPLATE/](../.github/ISSUE_TEMPLATE/) (Friction and Cleanup forms, next to the older Bug, Chore and Feature templates). What the priority and other labels mean, and which issue an agent picks first, are in the `work-on-issue` skill. The `report-friction` skill files friction issues after a merge.
   - adrs: [0039](adrs/0039-priority-labels-and-friction-reports.md)
+- **Private text check**: [.claude/hooks/block-private-text.mjs](../.claude/hooks/block-private-text.mjs), turned on in [.claude/settings.json](../.claude/settings.json). Stops a `gh` command that would post an email address, a path on Masa's Mac or a key to GitHub. Tested by [tests/11-private-text-hook.spec.ts](../tests/11-private-text-hook.spec.ts).
+  - adrs: [0040](adrs/0040-block-private-text-in-github-posts.md)

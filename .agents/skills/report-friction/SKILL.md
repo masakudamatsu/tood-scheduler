@@ -63,7 +63,7 @@ If nothing slowed you down, don't open or comment on any issue. Say so in your f
 
 ## Keep private things out
 
-The repo is public, and session files can hold Masa's email address, paths on his Mac, and anything he pasted. Describe each friction in your own words. Never copy text from a session file into an issue or comment. Quote only commands and error messages, after checking they hold nothing private.
+The repo is public, and session files can hold Masa's email address, paths on his Mac, and anything he pasted. Describe each friction in your own words. Never copy text from a session file into an issue or comment. Quote only commands and error messages, after checking they hold nothing private. A hook blocks a post that holds an email address, a path on Masa's Mac or a key ([0040](../../../docs/adrs/0040-block-private-text-in-github-posts.md)). If it blocks you, rewrite the text; don't try to get around it.
 
 ## 6. Finish
 

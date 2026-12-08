@@ -46,14 +46,14 @@ export function day(page: Page, key: string) {
 }
 
 export function card(page: Page, title: string) {
-  return page.locator(`[data-testid="task-card"][data-task-title="${title}"]`);
+  return page.locator(`[data-testid="task-card"][data-test-task-title="${title}"]`);
 }
 
 /** Titles of the cards in a day, top to bottom. */
 export async function titlesIn(page: Page, key: string): Promise<string[]> {
   return day(page, key)
     .getByTestId("task-card")
-    .evaluateAll((els) => els.map((el) => el.getAttribute("data-task-title") ?? ""));
+    .evaluateAll((els) => els.map((el) => el.getAttribute("data-test-task-title") ?? ""));
 }
 
 /** The copy of the card that follows the pointer while dragging. */
@@ -100,7 +100,7 @@ export async function dragCard(
     .toBeLessThan(2);
   // 2. The drop target is the one we aim at, not one passed on the way.
   await expect
-    .poll(async () => allowed.includes((await preview.getAttribute("data-drop-target")) ?? "none"))
+    .poll(async () => allowed.includes((await preview.getAttribute("data-test-drop-target")) ?? "none"))
     .toBe(true);
   await page.mouse.up();
 }
@@ -113,7 +113,7 @@ export async function dragCard(
 async function dropTargetsOf(target: Locator): Promise<string[]> {
   return target.evaluate((el) => {
     const cardEl = el.closest('[data-testid="task-card"]');
-    const id = (c: Element) => c.getAttribute("data-task-id") ?? "no id";
+    const id = (c: Element) => c.getAttribute("data-test-task-id") ?? "no id";
     if (cardEl) return [id(cardEl)];
     const section = el.closest('section[data-testid^="day-"]')!;
     const cards = [...section.querySelectorAll('[data-testid="task-card"]')];

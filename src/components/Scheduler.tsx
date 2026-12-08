@@ -70,7 +70,8 @@ export default function Scheduler({ localMode, userEmail, onSignOut }: Props) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [daysAhead, setDaysAhead] = useState(28);
   const [draggingId, setDraggingId] = useState<string | null>(null);
-  const [overDay, setOverDay] = useState<string | null>(null);
+  // Where the dragged card would drop now: a card id, or "day:…" for an empty day.
+  const [overId, setOverId] = useState<string | null>(null);
   const today = todayKey();
   const scrolled = useRef(false);
 
@@ -165,12 +166,12 @@ export default function Scheduler({ localMode, userEmail, onSignOut }: Props) {
   }
 
   function onDragOver(event: DragOverEvent) {
-    setOverDay(event.over ? dayKeyOf(String(event.over.id)) : null);
+    setOverId(event.over ? String(event.over.id) : null);
   }
 
   function onDragCancel() {
     setDraggingId(null);
-    setOverDay(null);
+    setOverId(null);
   }
 
   function onDragEnd(event: DragEndEvent) {
@@ -242,6 +243,7 @@ export default function Scheduler({ localMode, userEmail, onSignOut }: Props) {
 
   const openTask = tasks.find((t) => t.id === openId) ?? null;
   const draggingTask = tasks.find((t) => t.id === draggingId) ?? null;
+  const overDay = overId ? dayKeyOf(overId) : null;
   const undated = byDate.get(NO_DATE) ?? [];
 
   return (
@@ -316,7 +318,11 @@ export default function Scheduler({ localMode, userEmail, onSignOut }: Props) {
               ))}
             </div>
             <DragOverlay>
-              {draggingTask && <TaskCardView task={draggingTask} lifted />}
+              {draggingTask && (
+                // The drop target is shown so tests can wait for the app to catch up
+                // before letting go. Why: docs/adrs/0042-drag-preview-shows-drop-target.md
+                <TaskCardView task={draggingTask} lifted dropTarget={overId} />
+              )}
             </DragOverlay>
           </DndContext>
         )}

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { addDays, addTask, card, day, dragCard, titlesIn, today } from "./helpers";
+import { addDays, addTask, card, day, dragCard, dragPreview, titlesIn, today } from "./helpers";
 
 test("dragging a card up within a day reorders it, and the order survives a reload", async ({ page }) => {
   await page.goto("/");
@@ -70,4 +70,52 @@ test("dropping a card on another day's date puts it at the top of that day", asy
   await dragCard(page, "Mover", day(page, t1).getByRole("heading"));
   await expect.poll(() => titlesIn(page, t1)).toEqual(["Mover", "Tomorrow A", "Tomorrow B"]);
   expect(await titlesIn(page, t0)).toEqual([]);
+});
+
+// On a slow machine, the release can come before the app has caught up with
+// the last move. dragCard waits for the drop target on the drag preview, so
+// that target must be where the card drops, even when released at once.
+test("a card drops on the drop target the drag preview shows, even when released at once", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const t0 = await today(page);
+  await addTask(page, "First", { date: t0 });
+  await addTask(page, "Second", { date: t0 });
+  await addTask(page, "Third", { date: t0 });
+
+  // Drag "Third" up onto "Second" and wait there.
+  const from = (await card(page, "Third").boundingBox())!;
+  const second = (await card(page, "Second").boundingBox())!;
+  await page.mouse.move(from.x + 10, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 10, from.y + from.height / 2 - 10, { steps: 5 });
+  await page.mouse.move(second.x + 20, second.y + second.height / 2, { steps: 5 });
+  await expect(dragPreview(page)).toHaveAttribute(
+    "data-drop-target",
+    (await card(page, "Second").getAttribute("data-task-id"))!
+  );
+
+  // Move onto "First", and let go the moment the preview shows "First".
+  const first = (await card(page, "First").boundingBox())!;
+  const firstId = (await card(page, "First").getAttribute("data-task-id"))!;
+  await page.evaluate(
+    async ([x, y, id]) => {
+      const fire = (type: string) =>
+        document.dispatchEvent(
+          new MouseEvent(type, { clientX: +x, clientY: +y, bubbles: true, buttons: 1 })
+        );
+      const target = () =>
+        document.querySelector('[data-testid="drag-preview"]')?.getAttribute("data-drop-target");
+      fire("mousemove");
+      for (let i = 0; target() !== id; i++) {
+        if (i > 500) throw new Error(`The drop target stayed at ${target()}`);
+        await new Promise((r) => setTimeout(r, 0));
+      }
+      fire("mouseup");
+    },
+    [first.x + 20, first.y + first.height / 2, firstId]
+  );
+
+  await expect.poll(() => titlesIn(page, t0)).toEqual(["Third", "First", "Second"]);
 });

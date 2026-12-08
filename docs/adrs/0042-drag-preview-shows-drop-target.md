@@ -11,7 +11,7 @@ A fixed pause before letting go would only make failures rarer. Other signals on
 
 ## Decision
 
-The copy of the card that follows the pointer (the drag preview) carries a `data-drop-target` attribute: the id of the card, or of the empty day, it would drop on now. It is set from `onDragOver`, the same value dnd-kit hands to `onDragEnd`. Each card also carries its id in `data-task-id`, so tests can compare the two.
+The copy of the card that follows the pointer (the drag preview) carries a `data-test-drop-target` attribute: the id of the card, or of the empty day, it would drop on now. It is set from `onDragOver`, the same value dnd-kit hands to `onDragEnd`. Each card also carries its id in `data-test-task-id`, so tests can compare the two. Both names start with `data-test`, like every attribute only tests use ([0043](0043-test-only-attributes-start-with-data-test.md)).
 
 Before letting go, the `dragCard` test helper waits until the preview has reached the pointer and its drop target is the one the test aims at. See [Scheduler.tsx](../../src/components/Scheduler.tsx) and [tests/helpers.ts](../../tests/helpers.ts).
 

@@ -92,13 +92,13 @@ test("a card drops on the drop target the drag preview shows, even when released
   await page.mouse.move(from.x + 10, from.y + from.height / 2 - 10, { steps: 5 });
   await page.mouse.move(second.x + 20, second.y + second.height / 2, { steps: 5 });
   await expect(dragPreview(page)).toHaveAttribute(
-    "data-drop-target",
-    (await card(page, "Second").getAttribute("data-task-id"))!
+    "data-test-drop-target",
+    (await card(page, "Second").getAttribute("data-test-task-id"))!
   );
 
   // Move onto "First", and let go the moment the preview shows "First".
   const first = (await card(page, "First").boundingBox())!;
-  const firstId = (await card(page, "First").getAttribute("data-task-id"))!;
+  const firstId = (await card(page, "First").getAttribute("data-test-task-id"))!;
   await page.evaluate(
     async ([x, y, id]) => {
       const fire = (type: string) =>
@@ -106,7 +106,7 @@ test("a card drops on the drop target the drag preview shows, even when released
           new MouseEvent(type, { clientX: +x, clientY: +y, bubbles: true, buttons: 1 })
         );
       const target = () =>
-        document.querySelector('[data-testid="drag-preview"]')?.getAttribute("data-drop-target");
+        document.querySelector('[data-testid="drag-preview"]')?.getAttribute("data-test-drop-target");
       fire("mousemove");
       for (let i = 0; target() !== id; i++) {
         if (i > 500) throw new Error(`The drop target stayed at ${target()}`);

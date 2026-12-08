@@ -28,9 +28,9 @@ The main parts of the app, where each one lives, and the decision records (in [a
 - **Scheduler**: [src/components/Scheduler.tsx](../src/components/Scheduler.tsx). The main screen: loads and saves tasks, lists the days, and handles drag and drop.
   - adrs: [0001](adrs/0001-reload-after-failed-save.md), [0006](adrs/0006-drag-overlay.md), [0041](adrs/0041-drop-in-the-nearest-spot.md), [0042](adrs/0042-drag-preview-shows-drop-target.md)
 - **DaySection**: [src/components/DaySection.tsx](../src/components/DaySection.tsx). One day's tasks, their total hours, and the red border when the day is overloaded.
-  - adrs: [0005](adrs/0005-done-tasks-count-toward-hours.md), [0008](adrs/0008-one-limit-for-all-days.md), [0041](adrs/0041-drop-in-the-nearest-spot.md)
+  - adrs: [0005](adrs/0005-done-tasks-count-toward-hours.md), [0008](adrs/0008-one-limit-for-all-days.md), [0041](adrs/0041-drop-in-the-nearest-spot.md), [0043](adrs/0043-test-only-attributes-start-with-data-test.md)
 - **TaskCard**: [src/components/TaskCard.tsx](../src/components/TaskCard.tsx). One task with its checkbox.
-  - adrs: [0006](adrs/0006-drag-overlay.md), [0042](adrs/0042-drag-preview-shows-drop-target.md)
+  - adrs: [0006](adrs/0006-drag-overlay.md), [0042](adrs/0042-drag-preview-shows-drop-target.md), [0043](adrs/0043-test-only-attributes-start-with-data-test.md)
 - **Daily limit input**: [src/components/MaxHoursInput.tsx](../src/components/MaxHoursInput.tsx). Where the user sets the maximum hours per day.
   - adrs: [0008](adrs/0008-one-limit-for-all-days.md)
 - **Dialog**: [Modal.tsx](../src/components/Modal.tsx). `Modal`, the native dialog under every popup and question, and `focusOpener`, which every button that opens one calls first.
@@ -46,8 +46,8 @@ The main parts of the app, where each one lives, and the decision records (in [a
 
 ## Checks
 
-- **Tests**: [tests/](../tests/). Playwright tests, one per feature. [playwright.config.ts](../playwright.config.ts) picks the browsers they run in. [helpers.ts](../tests/helpers.ts) has the steps tests share, such as `dragCard`, which every drag test uses.
-  - adrs: [0007](adrs/0007-tests-check-class-names.md), [0032](adrs/0032-test-in-chrome-and-iphone-webkit.md), [0042](adrs/0042-drag-preview-shows-drop-target.md)
+- **Tests**: [tests/](../tests/). Playwright tests, one per feature. [playwright.config.ts](../playwright.config.ts) picks the browsers they run in. [helpers.ts](../tests/helpers.ts) has the steps tests share, such as `dragCard`, which every drag test uses. Attributes that only tests use start with `data-test`.
+  - adrs: [0007](adrs/0007-tests-check-class-names.md), [0032](adrs/0032-test-in-chrome-and-iphone-webkit.md), [0042](adrs/0042-drag-preview-shows-drop-target.md), [0043](adrs/0043-test-only-attributes-start-with-data-test.md)
 - **Pre-commit hook**: [.githooks/pre-commit](../.githooks/pre-commit). Runs lint and the type check before each commit.
   - adrs: [0013](adrs/0013-pre-commit-hook.md)
 - **CodeRabbit review**: [.coderabbit.yaml](../.coderabbit.yaml). An AI reviewer that comments on pull requests into `main`, except the weekly skill update, and checks them against the rules for agents.

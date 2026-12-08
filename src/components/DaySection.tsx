@@ -40,7 +40,7 @@ export default function DaySection({
       ref={setNodeRef}
       id={`day-${dayKey}`}
       data-testid={`day-${dayKey}`}
-      data-overloaded={overloaded ? "true" : "false"}
+      data-test-overloaded={overloaded ? "true" : "false"}
       aria-labelledby={headingId}
       className={[
         "scroll-mt-16 rounded-xl px-3 py-2 transition-colors",

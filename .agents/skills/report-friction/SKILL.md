@@ -15,7 +15,7 @@ A friction is anything that cost time while making the pull request: a missing o
 
 From GitHub (works anywhere):
 
-- Review comments and replies: `gh pr view <N> --json reviews,comments` and `gh api repos/masakudamatsu/tood-scheduler/pulls/<N>/comments`.
+- The description, review comments and replies: `gh pr view <N> --json body,reviews,comments` and `gh api repos/masakudamatsu/tood-scheduler/pulls/<N>/comments`. The Testing section of the description, and the replies to reviews, name any test that failed and quote its error.
 - Commits pushed after the first one, and why: `gh pr view <N> --json commits`.
 - Failed or re-run checks: `gh run list --branch <headRefName> --json conclusion,name,attempt,createdAt`.
 

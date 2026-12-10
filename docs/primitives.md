@@ -41,6 +41,8 @@ The main parts of the app, where each one lives, and the decision records (in [a
   - adrs: [0033](adrs/0033-popups-use-native-dialog.md), [0038](adrs/0038-ask-before-discarding-changes.md)
 - **Focus ring after a tap**: [src/lib/focus.ts](../src/lib/focus.ts). Call it whenever code moves focus, or opens a popup that does, so the ring meant for keyboard users doesn't show after a tap.
   - adrs: [0031](adrs/0031-baseline-widely-available.md), [0034](adrs/0034-hide-focus-ring-after-a-tap.md)
+- **Focus ring on text fields**: [src/app/globals.css](../src/app/globals.css). The ring every text field shows when focused.
+  - adrs: [0046](adrs/0046-own-focus-ring-on-text-fields.md)
 - **Links in notes**: [src/lib/linkify.tsx](../src/lib/linkify.tsx). Turns URLs in a note into links.
   - adrs: [0009](adrs/0009-no-link-previews.md)
 

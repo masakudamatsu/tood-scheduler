@@ -19,11 +19,14 @@ From GitHub (works anywhere):
 - Commits pushed after the first one, and why: `gh pr view <N> --json commits`.
 - Failed or re-run checks: `gh run list --branch <headRefName> --json conclusion,name,attempt,createdAt`.
 
-From the sessions on Masa's Mac. Claude Code saves each session as a `.jsonl` file in `~/.claude/projects/-Users-kudamatsu-projects-todo-scheduler/`, and each line records the git branch it ran on. Find every session for the pull request's branch, including `address-review` sessions and the one you're in:
+From the sessions on this computer. Claude Code saves each session as a `.jsonl` file, and each line records the git branch it ran on. The folder is under `~/.claude/projects/` (or `$CLAUDE_CONFIG_DIR/projects/` if that is set), named after the repo's full path with every character other than a letter or digit turned into `-`. So it differs for each person and each clone, and the command below works it out. Find every session for the pull request's branch, including `address-review` sessions and the one you're in:
 
 ```
-grep -l '"gitBranch":"<headRefName>"' ~/.claude/projects/-Users-kudamatsu-projects-todo-scheduler/*.jsonl
+sessions="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/$(git rev-parse --show-toplevel | sed 's/[^A-Za-z0-9]/-/g')"
+grep -l '"gitBranch":"<headRefName>"' "$sessions"/*.jsonl
 ```
+
+A session started in a git worktree is saved under the worktree's path instead, so run the same command there too if you used one.
 
 The files are large, so don't read them whole. Pull out the parts that show friction, for example:
 
@@ -63,7 +66,7 @@ If nothing slowed you down, don't open or comment on any issue. Say so in your f
 
 ## Keep private things out
 
-The repo is public, and session files can hold Masa's email address, paths on his Mac, and anything he pasted. Describe each friction in your own words. Never copy text from a session file into an issue or comment. Quote only commands and error messages, after checking they hold nothing private. A hook blocks a post that holds an email address, a path on Masa's Mac or a key ([0045](../../../docs/adrs/0045-block-private-text-in-github-posts.md)). If it blocks you, rewrite the text; don't try to get around it.
+The repo is public, and session files can hold email addresses, paths on the computer, and anything pasted into a session. Describe each friction in your own words. Never copy text from a session file into an issue or comment. Quote only commands and error messages, after checking they hold nothing private. A hook blocks a post that holds an email address, a path on Masa's Mac or a key ([0045](../../../docs/adrs/0045-block-private-text-in-github-posts.md)). If it blocks you, rewrite the text; don't try to get around it.
 
 ## 6. Finish
 

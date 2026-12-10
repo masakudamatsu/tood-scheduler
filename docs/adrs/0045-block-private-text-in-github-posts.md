@@ -25,4 +25,4 @@ We decided against:
 - It doesn't see text a command builds while it runs (for example `$(cat file)`), text posted by other tools, or commit messages.
 - A post that mentions an email address or a Mac path on purpose is blocked too, and has to be reworded.
 
-**Revisit if:** the hook blocks harmless posts often, or something private reaches GitHub in a way it didn't check.
+**Revisit if:** the hook blocks harmless posts often, or something private reaches GitHub in a way it didn't check. Also if someone works on this repo on Linux: the hook catches only paths in Mac home folders, so it would need to catch Linux home folder paths too.

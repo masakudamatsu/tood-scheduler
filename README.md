@@ -110,6 +110,7 @@ The workflow runs only in the original repo, not in copies of it. To get the dat
 | `supabase/schema.sql` | Database tables and access rules |
 | `tests/` | Playwright tests, one per feature |
 | `.githooks/pre-commit` | Checks lint and types before each commit |
+| `.claude/hooks/block-private-text.mjs` | Stops Claude Code from posting an email address, a path on Masa's Mac or a key to GitHub |
 | `.github/workflows/ci.yml` | Runs `npm run verify` on GitHub |
 | `.coderabbit.yaml` | How CodeRabbit, an AI reviewer, reviews pull requests |
 | `.github/workflows/backup.yml` | Backs up the database to Cloudflare R2 |

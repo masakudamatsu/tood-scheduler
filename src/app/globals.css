@@ -7,6 +7,15 @@ body {
     "Helvetica Neue", Arial, sans-serif;
 }
 
+/* A focused text field draws a ring of our own, not Safari's
+   (docs/adrs/0046). In the base layer, so a field's own outline class wins. */
+@layer base {
+  :where(input:not([type="checkbox"], [type="radio"]), textarea, select):focus-visible {
+    outline: 2px solid var(--color-blue-600);
+    outline-offset: 1px;
+  }
+}
+
 /* Stop the page behind an open popup from scrolling. Safari doesn't do this
    yet; there the popup still works, only the page can scroll. */
 dialog:modal {

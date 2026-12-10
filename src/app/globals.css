@@ -7,12 +7,13 @@ body {
     "Helvetica Neue", Arial, sans-serif;
 }
 
-/* A focused text field draws a ring of our own, not Safari's
+/* A focused text field draws a ring of our own, not Safari's. It sits over
+   the grey border, so the border looks as if it turns green and 2px wide
    (docs/adrs/0046). In the base layer, so a field's own outline class wins. */
 @layer base {
   :where(input:not([type="checkbox"], [type="radio"]), textarea, select):focus-visible {
-    outline: 2px solid var(--color-blue-600);
-    outline-offset: 1px;
+    outline: 2px solid var(--color-teal-700);
+    outline-offset: -2px;
   }
 }
 

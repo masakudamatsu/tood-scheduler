@@ -19,3 +19,15 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run verify
+      # Keep the trace and error of a test that failed, even if it passed on
+      # its retry (flaky). A clean run leaves no such files, so it uploads
+      # nothing (docs/adrs/0048).
+      - name: Upload traces of failed and flaky tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-traces
+          path: |
+            test-results/**/trace.zip
+            test-results/**/error-context.md
+          if-no-files-found: ignore

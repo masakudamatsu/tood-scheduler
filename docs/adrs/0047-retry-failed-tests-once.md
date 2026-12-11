@@ -1,6 +1,6 @@
 # 0047: A failed test runs once more, and a flaky one is named on the pull request
 
-- **Status:** accepted
+- **Status:** superseded by [0048](0048-keep-ci-traces-of-failed-tests.md)
 - **Date:** 2026-12-11
 
 ## Context

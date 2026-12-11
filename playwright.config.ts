@@ -7,6 +7,9 @@ const PORT = 3100;
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
+  // A failed test runs once more. If it passes then, the output calls it
+  // "flaky" and keeps the first try's error and trace (docs/adrs/0047).
+  retries: 1,
   reporter: "list",
   use: {
     baseURL: `http://localhost:${PORT}`,

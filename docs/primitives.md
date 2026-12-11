@@ -48,8 +48,8 @@ The main parts of the app, where each one lives, and the decision records (in [a
 
 ## Checks
 
-- **Tests**: [tests/](../tests/). Playwright tests, one per feature. [playwright.config.ts](../playwright.config.ts) picks the browsers they run in. [helpers.ts](../tests/helpers.ts) has the steps tests share, such as `dragCard`, which every drag test uses. Attributes that only tests use start with `data-test`.
-  - adrs: [0007](adrs/0007-tests-check-class-names.md), [0032](adrs/0032-test-in-chrome-and-iphone-webkit.md), [0042](adrs/0042-drag-preview-shows-drop-target.md), [0043](adrs/0043-test-only-attributes-start-with-data-test.md)
+- **Tests**: [tests/](../tests/). Playwright tests, one per feature. [playwright.config.ts](../playwright.config.ts) picks the browsers they run in, and runs a failed test once more. [helpers.ts](../tests/helpers.ts) has the steps tests share, such as `dragCard`, which every drag test uses. Attributes that only tests use start with `data-test`.
+  - adrs: [0007](adrs/0007-tests-check-class-names.md), [0032](adrs/0032-test-in-chrome-and-iphone-webkit.md), [0042](adrs/0042-drag-preview-shows-drop-target.md), [0043](adrs/0043-test-only-attributes-start-with-data-test.md), [0047](adrs/0047-retry-failed-tests-once.md)
 - **Pre-commit hook**: [.githooks/pre-commit](../.githooks/pre-commit). Runs lint and the type check before each commit.
   - adrs: [0013](adrs/0013-pre-commit-hook.md)
 - **CodeRabbit review**: [.coderabbit.yaml](../.coderabbit.yaml). An AI reviewer that comments on pull requests into `main`, except the weekly skill update, and checks them against the rules for agents.
@@ -67,10 +67,10 @@ The main parts of the app, where each one lives, and the decision records (in [a
 ## Rules for agents
 
 - **Agent rules**: [AGENTS.md](../AGENTS.md) (rules for every task), [CLAUDE.md](../CLAUDE.md) (only imports AGENTS.md) and [.agents/skills/](../.agents/skills/) (rules and steps for only some tasks, with a symlink to each in `.claude/skills/`). One skill, `modern-web-guidance`, comes from Google Chrome and isn't edited here.
-  - adrs: [0014](adrs/0014-every-decision-gets-a-record.md), [0016](adrs/0016-docs-not-what-code-says.md), [0017](adrs/0017-claude-md-imports-agents-md.md), [0018](adrs/0018-rules-for-some-tasks-in-skills.md), [0019](adrs/0019-skills-in-agents-folder.md), [0027](adrs/0027-modern-web-guidance-skill.md), [0031](adrs/0031-baseline-widely-available.md), [0035](adrs/0035-refactor-commit-type.md), [0036](adrs/0036-pull-request-template.md), [0044](adrs/0044-report-friction-after-the-merge.md)
+  - adrs: [0014](adrs/0014-every-decision-gets-a-record.md), [0016](adrs/0016-docs-not-what-code-says.md), [0017](adrs/0017-claude-md-imports-agents-md.md), [0018](adrs/0018-rules-for-some-tasks-in-skills.md), [0019](adrs/0019-skills-in-agents-folder.md), [0027](adrs/0027-modern-web-guidance-skill.md), [0031](adrs/0031-baseline-widely-available.md), [0035](adrs/0035-refactor-commit-type.md), [0036](adrs/0036-pull-request-template.md), [0044](adrs/0044-report-friction-after-the-merge.md), [0047](adrs/0047-retry-failed-tests-once.md)
 - **Pull request template and risk tiers**: [.github/pull_request_template.md](../.github/pull_request_template.md) (the parts every pull request description fills in) and [risk-tiers.md](risk-tiers.md) (how risky a change is, and who may merge it).
   - adrs: [0036](adrs/0036-pull-request-template.md), [0037](adrs/0037-risk-tiers.md)
 - **Friction reports**: the Friction form in [.github/ISSUE_TEMPLATE/friction.yml](../.github/ISSUE_TEMPLATE/friction.yml), and the `report-friction` skill, which files friction issues after a pull request is merged.
-  - adrs: [0044](adrs/0044-report-friction-after-the-merge.md)
+  - adrs: [0044](adrs/0044-report-friction-after-the-merge.md), [0047](adrs/0047-retry-failed-tests-once.md)
 - **Private text check**: [.claude/hooks/block-private-text.mjs](../.claude/hooks/block-private-text.mjs), turned on in [.claude/settings.json](../.claude/settings.json). Stops a `gh` command that would post an email address, a path on Masa's Mac or a key to GitHub. Tested by [tests/11-private-text-hook.spec.ts](../tests/11-private-text-hook.spec.ts).
   - adrs: [0045](adrs/0045-block-private-text-in-github-posts.md)

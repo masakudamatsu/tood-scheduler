@@ -17,7 +17,8 @@ From GitHub (works anywhere):
 
 - The description, review comments and replies: `gh pr view <N> --json body,reviews,comments` and `gh api repos/masakudamatsu/tood-scheduler/pulls/<N>/comments`. The Testing section of the description, and the replies to reviews, name any test that was flaky and quote its error.
 - Commits pushed after the first one, and why: `gh pr view <N> --json commits`.
-- Failed or re-run checks: `gh run list --branch <headRefName> --json conclusion,name,attempt,createdAt`.
+- Failed or re-run checks: `gh run list --branch <headRefName> --json databaseId,conclusion,name,attempt,createdAt`.
+- Flaky and failed tests on CI. A test that fails and then passes on its retry (a *flaky* test) leaves the run marked as passed, so read the log of **every** CI run on the branch, including those that passed: `gh run view <databaseId> --log | grep -n -E "flaky|failed"`, then read the lines around each match. Near the end, the log names each flaky or failed test, and prints its error above that. Report each one as friction with the test's name and the first lines of its error, as you would for a flaky test named in the description. If the run has a `test-traces` file to download (`gh run view <databaseId>` lists it under Artifacts), say so in the report: it holds the test's trace, for whoever fixes it ([0048](../../../docs/adrs/0048-keep-ci-traces-of-failed-tests.md)).
 
 From the sessions on this computer. Claude Code saves each session as a `.jsonl` file, and each line records the git branch it ran on. The folder is under `~/.claude/projects/` (or `$CLAUDE_CONFIG_DIR/projects/` if that is set), named after the repo's full path with every character other than a letter or digit turned into `-`. So it differs for each person and each clone, and the command below works it out. Find every session for the pull request's branch, including `address-review` sessions and the one you're in:
 

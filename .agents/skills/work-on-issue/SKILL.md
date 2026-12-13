@@ -25,3 +25,10 @@ Masa has said yes to committing, pushing and opening a pull request for this iss
    - End the body with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 
 10. Show Masa the pull request link. Stop there.
+
+11. **If talking with Masa afterwards, in the same session, leads to another commit on this branch**, commit it by following `.agents/skills/commit/SKILL.md`, then `git push`. Then post a comment on the pull request with `gh pr comment <N> --body-file -`, passing the body with a heredoc, so the pull request keeps the reason for the change ([0050](../../../docs/adrs/0050-comment-on-each-later-commit.md)). The comment says:
+    - which commit it is (its short hash),
+    - what changed and why, as the conversation decided,
+    - what you checked: the tests you ran, and any flaky test with its name and the first lines of its error, leaving out paths on your computer.
+
+    End the comment with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. If the commit makes part of the pull request description wrong (for example Testing or Recap), also update the description with `gh pr edit <N> --body-file -`, keeping the parts of the template. Do this for each later commit.

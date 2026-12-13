@@ -48,10 +48,10 @@ The main parts of the app, where each one lives, and the decision records (in [a
 
 ## Checks
 
-- **Tests**: [tests/](../tests/). Playwright tests, one per feature. [playwright.config.ts](../playwright.config.ts) picks the browsers they run in, and runs a failed test once more. [helpers.ts](../tests/helpers.ts) has the steps tests share, such as `dragCard`, which every drag test uses. Attributes that only tests use start with `data-test`.
-  - adrs: [0007](adrs/0007-tests-check-class-names.md), [0032](adrs/0032-test-in-chrome-and-iphone-webkit.md), [0042](adrs/0042-drag-preview-shows-drop-target.md), [0043](adrs/0043-test-only-attributes-start-with-data-test.md), [0048](adrs/0048-keep-ci-traces-of-failed-tests.md)
-- **CI**: [.github/workflows/ci.yml](../.github/workflows/ci.yml). Runs `npm run verify` on every pull request and push to `main`, and keeps the trace of a failed or flaky test as a file you can download from the run.
-  - adrs: [0032](adrs/0032-test-in-chrome-and-iphone-webkit.md), [0048](adrs/0048-keep-ci-traces-of-failed-tests.md)
+- **Tests**: [tests/](../tests/). Playwright tests, one per feature. [playwright.config.ts](../playwright.config.ts) picks the browsers they run in, runs a failed test once more, and tests `next dev` or a production build. [helpers.ts](../tests/helpers.ts) has the steps tests share, such as `dragCard`, which every drag test uses. Attributes that only tests use start with `data-test`.
+  - adrs: [0007](adrs/0007-tests-check-class-names.md), [0032](adrs/0032-test-in-chrome-and-iphone-webkit.md), [0042](adrs/0042-drag-preview-shows-drop-target.md), [0043](adrs/0043-test-only-attributes-start-with-data-test.md), [0048](adrs/0048-keep-ci-traces-of-failed-tests.md), [0049](adrs/0049-production-build-on-ci.md)
+- **CI**: [.github/workflows/ci.yml](../.github/workflows/ci.yml). Runs `npm run verify` against a production build on every pull request and push to `main`, and keeps the trace of a failed or flaky test as a file you can download from the run.
+  - adrs: [0032](adrs/0032-test-in-chrome-and-iphone-webkit.md), [0048](adrs/0048-keep-ci-traces-of-failed-tests.md), [0049](adrs/0049-production-build-on-ci.md)
 - **Pre-commit hook**: [.githooks/pre-commit](../.githooks/pre-commit). Runs lint and the type check before each commit.
   - adrs: [0013](adrs/0013-pre-commit-hook.md)
 - **CodeRabbit review**: [.coderabbit.yaml](../.coderabbit.yaml). An AI reviewer that comments on pull requests into `main`, except the weekly skill update, and checks them against the rules for agents.

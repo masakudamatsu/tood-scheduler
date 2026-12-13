@@ -18,7 +18,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
+      # Tests run against a production build here, and `next dev` on your
+      # computer (docs/adrs/0049).
       - run: npm run verify
+        env:
+          TEST_PRODUCTION_BUILD: "1"
       # Keep the trace and error of a test that failed, even if it passed on
       # its retry (flaky). A clean run leaves no such files, so it uploads
       # nothing (docs/adrs/0048).

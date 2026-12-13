@@ -4,6 +4,10 @@ import { defineConfig, devices } from "@playwright/test";
 // don't need Supabase and never touch your real tasks.
 const PORT = 3100;
 
+// CI sets TEST_PRODUCTION_BUILD to test the build users get. Your computer
+// uses `next dev` unless you set it too (docs/adrs/0049).
+const PRODUCTION_BUILD = !!process.env.TEST_PRODUCTION_BUILD;
+
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
@@ -31,12 +35,17 @@ export default defineConfig({
     { name: "iphone", use: { ...devices["iPhone SE (3rd gen)"] } },
   ],
   webServer: {
-    command: `npx next dev -p ${PORT}`,
+    command: PRODUCTION_BUILD
+      ? `npx next build && npx next start -p ${PORT}`
+      : `npx next dev -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
+      // `next build` writes this into the code, so the build needs it too.
       NEXT_PUBLIC_USE_LOCAL_STORE: "1",
+      // The same folder for both, because `next build` adds its folder to
+      // tsconfig.json, and a new name would change that file.
       NEXT_DIST_DIR: ".next-test",
     },
   },

@@ -14,7 +14,7 @@ Masa has said yes to committing, pushing and opening a pull request for this iss
    - `<short-slug>`: 2–4 words from the title in kebab-case, for example `feat/3-weekly-limit`.
 5. If the issue is unclear or could mean very different things, ask Masa before writing code.
 6. Do the task by following AGENTS.md: tests first, then code. `npm run verify` must pass. Update the README and write records in `docs/adrs/` when the rules say so.
-   - **If the output says a test is "flaky"** (it failed, then passed when run again), write its name and the first lines of its error in the pull request's Testing section, leaving out paths on your computer. The error is printed above the summary at the end ([0047](../../../docs/adrs/0047-retry-failed-tests-once.md)).
+   - **If the output says a test is "flaky"** (it failed, then passed when run again), write its name and the first lines of its error in the pull request's Testing section, leaving out paths on your computer. The error is printed above the summary at the end ([0048](../../../docs/adrs/0048-keep-ci-traces-of-failed-tests.md)).
 7. Commit by following `.agents/skills/commit/SKILL.md`. Put `Fixes #<N>` in the footer.
 8. Push: `git push -u origin HEAD`.
 9. Open the pull request with `gh pr create --base main --title "<commit-style title>" --body-file -`, passing the body with a heredoc. `gh` doesn't fill in the template for you, so read [.github/pull_request_template.md](../../../.github/pull_request_template.md) and write the body from it, in plain English ([0036](../../../docs/adrs/0036-pull-request-template.md)):

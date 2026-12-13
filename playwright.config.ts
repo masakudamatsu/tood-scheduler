@@ -8,7 +8,7 @@ export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   // A failed test runs once more. If it passes then, the output calls it
-  // "flaky" and keeps the first try's error and trace (docs/adrs/0047).
+  // "flaky" and keeps the first try's error and trace (docs/adrs/0048).
   retries: 1,
   reporter: "list",
   use: {

@@ -22,3 +22,10 @@ Masa has said yes to committing, pushing and commenting on this pull request. Do
    ```
 
 9. Show Masa the pull request link. Stop there.
+
+10. **If talking with Masa afterwards, in the same session, leads to another commit on this branch**, commit and push it as in step 7, updating the description if needed. Your reply in step 8 doesn't cover it, so post a new comment with `gh pr comment <N> --body-file -`, passing the body with a heredoc, so the pull request keeps the reason for the change ([0050](../../../docs/adrs/0050-comment-on-each-later-commit.md)). The comment says:
+    - which commit it is (its short hash),
+    - what changed and why, as the conversation decided,
+    - what you checked: the tests you ran, and any flaky test with its name and the first lines of its error, leaving out paths on your computer.
+
+    End the comment with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Do this for each later commit.

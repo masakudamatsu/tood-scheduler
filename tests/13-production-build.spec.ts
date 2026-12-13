@@ -12,9 +12,12 @@ test.beforeEach(({}, testInfo) => {
 test("the tests run against a production build only when TEST_PRODUCTION_BUILD is set", async ({
   request,
 }) => {
-  const html = await (await request.get("/")).text();
-  // A production build adds a hash to each code file's name
-  // (webpack-1a2b3c.js). Dev mode doesn't.
-  const isDevServer = html.includes("/_next/static/chunks/webpack.js");
-  expect(isDevServer).toBe(!process.env.TEST_PRODUCTION_BUILD);
+  const response = await request.get("/");
+  // A production build makes the page ahead of time, and says so with this
+  // header (sometimes twice). `next dev` makes it when it's asked for, and
+  // doesn't send it.
+  const isPrebuilt = response
+    .headersArray()
+    .some((h) => h.name.toLowerCase() === "x-nextjs-prerender" && h.value === "1");
+  expect(isPrebuilt).toBe(!!process.env.TEST_PRODUCTION_BUILD);
 });

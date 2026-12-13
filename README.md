@@ -56,6 +56,14 @@ There's one Playwright test per feature, in `tests/`. Each test runs twice: in C
 
 `npm run verify` runs every check in one go: lint (a style and mistake checker), the type check and the tests. GitHub runs the same command on every pull request and every push to `main`.
 
+On your computer, the tests run against `next dev`, the quick development server. On GitHub, they run against a production build, the version users get. So a test can fail only on GitHub. To test the production build on your computer, run:
+
+```bash
+TEST_PRODUCTION_BUILD=1 npm run verify
+```
+
+Stop any server you started on port 3100 first, or the tests use it instead of building. See [docs/adrs/0049](docs/adrs/0049-production-build-on-ci.md).
+
 Before each commit, a hook (a script Git runs for you) checks lint and types. `npm install` turns it on. To skip it once, use `git commit --no-verify`.
 
 ## 4. Deploy to Vercel (about 5 minutes)

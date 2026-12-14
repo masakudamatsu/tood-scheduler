@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Something that slowed an agent (or you) down while making a pull request: a missing rule, a confusing doc, a slow or flaky check, a tool that didn't work. One problem per issue, with its cause as the title. Agents file these with the `report-friction` skill after a pull request is merged. Only friction that happens again gets fixed: when it does, add a comment and the `friction-repeated` label instead of opening a new issue.
+        Something that slowed an agent (or you) down while making a pull request: a missing rule, a confusing doc, a slow or flaky check, a tool that didn't work. One problem per issue, with its cause as the title. Agents file these with the `report-friction` skill after a pull request is merged. Only friction that happens again gets fixed: when it does, add a comment, the `friction-repeated` label and a priority label (`P1`, `P2` or `P3`) instead of opening a new issue. Friction that put data at risk or broke a "Never do" rule gets `P0` the first time.
   - type: input
     id: pull-request
     attributes:

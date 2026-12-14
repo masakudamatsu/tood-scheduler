@@ -1,6 +1,6 @@
 # 0044: Report friction after the merge, and fix only what repeats
 
-- **Status:** accepted
+- **Status:** superseded by [0052](0052-daily-friction-sweep.md)
 - **Date:** 2026-12-10
 
 ## Context

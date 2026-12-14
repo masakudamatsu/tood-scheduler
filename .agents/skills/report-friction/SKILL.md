@@ -3,9 +3,9 @@ name: report-friction
 description: After a pull request is merged into main, review the sessions that made it and report what slowed the agent down as friction issues - a new issue the first time, or a comment and the friction-repeated label when the same friction was reported before. Use when Masa types /report-friction N or asks for a friction report on a merged pull request. Never use it on a pull request that isn't merged.
 ---
 
-Masa has said yes to opening, commenting on, labelling and reopening `friction` issues. Don't ask him to confirm those steps. Don't change any file in the repo: this skill only writes on GitHub.
+Masa has said yes to opening, commenting on, labelling and reopening `friction` issues, including adding a priority label. Don't ask him to confirm those steps. Don't change any file in the repo: this skill only writes on GitHub.
 
-A friction is anything that cost time while making the pull request: a missing or unclear rule, a command that failed or needed several tries, a wrong guess about how a tool works, a check that failed for no good reason, a review comment that a rule could have caught, or a point where Masa had to correct the agent. Only friction that happens again gets fixed ([0044](../../../docs/adrs/0044-report-friction-after-the-merge.md)), so this skill's main job is to notice when a friction is a repeat.
+A friction is anything that cost time while making the pull request: a missing or unclear rule, a command that failed or needed several tries, a wrong guess about how a tool works, a check that failed for no good reason, a review comment that a rule could have caught, or a point where Masa had to correct the agent. Only friction that happens again gets fixed ([0052](../../../docs/adrs/0052-daily-friction-sweep.md)), so this skill's main job is to notice when a friction is a repeat.
 
 ## 1. Check the pull request is merged
 
@@ -56,12 +56,14 @@ Decide whether each friction has the same cause as an earlier issue. Different w
 
 1. Comment on it: "Happened again in #<N>:", then what happened this time, in two or three sentences.
 2. Add the `friction-repeated` label.
-3. If it's closed, reopen it: `gh issue reopen <number>`.
+3. Add a priority label, so the daily friction sweep picks it up (the labels are listed in the `pick-issue` skill): `P1` if it cost a lot of time or blocked the work each time, `P2` for most frictions, `P3` if it cost only a few minutes. If the issue already has a priority label, keep it, or swap it for a higher one if this time cost more. An issue has only one priority label.
+4. If it's closed, reopen it: `gh issue reopen <number>`.
 
 **First time:**
 
 1. Open an issue: `gh issue create --label friction --title "<the cause>" --body-file -`. `gh` can't fill in a form, so write the body with the headings of [.github/ISSUE_TEMPLATE/friction.yml](../../../.github/ISSUE_TEMPLATE/friction.yml).
 2. Add no other label. A friction seen only once waits to see if it comes back.
+3. The exception: if it put data at risk or broke a "Never do" rule in AGENTS.md, also add `P0`, so it gets fixed first without waiting for a repeat.
 
 If nothing slowed you down, don't open or comment on any issue. Say so in your final message.
 
@@ -71,6 +73,6 @@ The repo is public, and session files can hold email addresses, paths on the com
 
 ## 6. Finish
 
-If a friction put data at risk or broke a "Never do" rule in AGENTS.md, put it at the top of your message, so Masa can decide what to do now instead of waiting for it to happen again.
+If a friction put data at risk or broke a "Never do" rule in AGENTS.md, put it at the top of your message, so Masa sees it now, not only when an agent picks up the `P0` issue.
 
-Then show Masa a list: each friction, and the issue you opened or commented on (with "repeated" where you added the label). Stop there.
+Then show Masa a list: each friction, and the issue you opened or commented on (with "repeated" and the priority where you added them). Stop there.

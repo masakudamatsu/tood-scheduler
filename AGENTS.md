@@ -25,5 +25,10 @@ These were decided already. Don't propose them again.
 ## Git
 
 - One branch per task.
+- **Put related changes in the same commit.** When a change makes text elsewhere repeat it or go out of date, fix that text in the same commit, not in a later step. Before you commit, search the repo for other places that say the same thing.
 - Don't commit or push unless Masa asks, or a skill he runs says to. When a task is done, suggest a commit message instead.
 - Never merge a pull request: Masa does that.
+
+## Saving memories
+
+When you learn something worth keeping for future sessions (a correction I made, a stated preference, or a non-obvious project fact), don't save it on your own. At the end of your reply, propose the exact wording and the file it would go in, and wait for my approval.

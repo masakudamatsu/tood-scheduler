@@ -26,3 +26,5 @@ A code comment can point to the record, but the reason goes in the record, not i
 If a decision changes, write a new record. Then set the old record's **Status** to "superseded by" the new one. Adding an exception to the old decision, or making it narrower, counts as a change: for example, "every pull request" becoming "every pull request except skill updates". The new record repeats what still holds from the old one, so a reader needs only the new record ([0035](0035-refactor-commit-type.md) and [0040](0040-coderabbit-skips-skill-updates.md) are examples).
 
 After you write a record, add its link to the `adrs` list of each building block it shapes in [docs/primitives.md](../primitives.md). If it supersedes a record, take the old record's link out of those lists.
+
+There is no 0039. Don't reuse the number.

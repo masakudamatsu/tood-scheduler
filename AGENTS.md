@@ -32,3 +32,8 @@ These were decided already. Don't propose them again.
 ## Saving memories
 
 When you learn something worth keeping for future sessions (a correction I made, a stated preference, or a non-obvious project fact), don't save it on your own. At the end of your reply, propose the exact wording and the file it would go in, and wait for my approval.
+
+To choose the file, ask which tasks need the memory ([0018](docs/adrs/0018-rules-for-some-tasks-in-skills.md)):
+
+- **(Almost) every task:** this file.
+- **Only some tasks:** a skill in `.agents/skills/`. If no skill fits, propose a new one. Don't put it in this file instead.
